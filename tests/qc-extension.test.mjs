@@ -232,6 +232,69 @@ test('auditCosmoTask passes clean Exact Match (including Out of Stock + Blank)',
   assert.equal(clean.findings.length, 0);
 });
 
+test('buildReassignComment supports excess screenshot cases including variant example', () => {
+  const variant = Catalog.buildReassignComment({
+    issueIds: ['extra_ss_variant'],
+    includeResubmitReminder: false,
+    customNote: 'Twin-XL is different from Full-XL',
+  });
+  assert.equal(
+    variant,
+    'Only the image of the competing product is necessary, which is a variant of the reference (remove extra screenshots). Twin-XL is different from Full-XL. Thank you.'
+  );
+
+  const exactExtra = Catalog.buildReassignComment({
+    issueIds: ['extra_ss_exact'],
+    includeResubmitReminder: true,
+  });
+  assert.match(exactExtra, /^Only 1 competitor product screenshot is necessary for an Exact Match/);
+  assert.match(exactExtra, /Thank you\.$/);
+
+  const generalExtra = Catalog.buildReassignComment({
+    issueIds: ['extra_ss_general'],
+    includeResubmitReminder: false,
+  });
+  assert.match(generalExtra, /^More screenshots than necessary were uploaded/);
+  assert.match(generalExtra, /Thank you\.$/);
+});
+
+test('auditCosmoTask detects excess screenshots on Exact Match and Variant Available', () => {
+  const exactExtraAudit = Catalog.auditCosmoTask({
+    matchType: 'Exact Match',
+    competitorUrl: 'https://www.amazon.com.mx/dp/B08T68N37P',
+    matchTypeComments: 'Product and its attributes are matching',
+    notes: 'N/A',
+    availability: 'Yes',
+    pricePoint: 'Yes',
+    brandCheck: 'Yes',
+    sellerPublisher: 'Seller',
+    reasonCodes: ['Blank'],
+    refImageCount: 1,
+    compImageCount: 2,
+  });
+  assert.equal(exactExtraAudit.recommendedAction, 'reassign');
+  const exactFinding = exactExtraAudit.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_exact');
+  assert.ok(exactFinding);
+  assert.equal(exactFinding.severity, 'error');
+
+  const variantExtraAudit = Catalog.auditCosmoTask({
+    matchType: 'No Match',
+    competitorUrl: 'https://articulo.mercadolibre.com.mx/MLM-123-item',
+    matchTypeComments: 'Product attributes are different (WM: Size is Twin-XL, OC: Size is Full-XL)',
+    notes: 'Size',
+    availability: 'NA',
+    pricePoint: 'NA',
+    brandCheck: 'Yes',
+    sellerPublisher: 'NA',
+    reasonCodes: ['Variant Available'],
+    refImageCount: 1,
+    compImageCount: 3,
+  });
+  const variantFinding = variantExtraAudit.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_variant');
+  assert.ok(variantFinding);
+  assert.equal(variantFinding.severity, 'warn');
+});
+
 test('manifest.json is valid MV3 and all referenced files exist on disk', () => {
   const manifestPath = path.join(EXT_DIR, 'manifest.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));

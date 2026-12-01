@@ -129,6 +129,24 @@
       hint: '§12.7: Not Found / Not Sure requieren 2 SS de Google + 1 SS de búsqueda en competidor',
       enText: 'Missing required 2 Google search + 1 competitor search screenshots',
     },
+    {
+      id: 'extra_ss_exact',
+      label: 'Capturas de más (Exact Match: solo 1 SS)',
+      hint: '§12.7: Exact Match solo requiere 1 screenshot del producto competidor (reasignar)',
+      enText: 'Only 1 competitor product screenshot is necessary for an Exact Match (remove extra screenshots)',
+    },
+    {
+      id: 'extra_ss_variant',
+      label: 'Capturas de más (Variante: solo SS del producto)',
+      hint: 'Solo se necesita la imagen del producto competidor que es variante de la referencia (reasignar)',
+      enText: 'Only the image of the competing product is necessary, which is a variant of the reference (remove extra screenshots)',
+    },
+    {
+      id: 'extra_ss_general',
+      label: 'Imágenes de más / innecesarias',
+      hint: 'Se adjuntaron más screenshots de los requeridos o repetidos (reasignar)',
+      enText: 'More screenshots than necessary were uploaded; please keep only the required product image(s)',
+    },
   ]);
 
   const REASSIGN_POPUP_TYPES = Object.freeze([
@@ -553,7 +571,7 @@
   const QC_QUICK_GUIDE_SECTIONS = Object.freeze([
     {
       title: '1. Errores en Screenshots → Reasignar automáticamente',
-      text: 'Si el screenshot está en español (Tabla #1), le falta el timestamp (Tabla #2–#3), tiene pop-ups/banners (ZIP, cookies, ubicación, promos), está borroso o falta info clave: NO revises rúbricas ni formato; reasigna para que corrijan los screenshots. Al recibir reasignación, el anotador debe revisar TODOS los atributos y observaciones.',
+      text: 'Si el screenshot está en español (Tabla #1), le falta el timestamp (Tabla #2–#3), tiene pop-ups/banners (ZIP, cookies, ubicación, promos), está borroso, falta info clave o hay capturas de más o innecesarias: NO revises rúbricas ni formato; reasigna para que corrijan los screenshots. Al recibir reasignación, el anotador debe revisar TODOS los atributos y observaciones.',
     },
     {
       title: '2. Errores en Rúbricas o Comentarios → Corregir y Rechazar',
@@ -670,7 +688,7 @@
 
     if (includeResubmitReminder && (issuePhrases.length > 0 || extraRecIds.length > 0 || customNote)) {
       sentences.push(
-        'Please upload clear English screenshots without pop-ups, with the timestamp visible, and re-check all attributes before resubmitting.'
+        'Please upload only the required clear English screenshot(s) without pop-ups, with the timestamp visible, and re-check all attributes before resubmitting.'
       );
     }
 
@@ -1014,6 +1032,20 @@
           'No se detectaron imágenes en Competitor listing images (§12.7).',
           { tab: 'reassign', reassignIssueId: 'missing_comp_ss' }
         );
+      } else if (isExact && compCount > 1) {
+        addFinding(
+          'error',
+          'Capturas de más en Exact Match (§12.7)',
+          `Se detectaron ${compCount} imágenes en Competitor. Exact Match solo requiere 1 screenshot del producto competidor.`,
+          { tab: 'reassign', reassignIssueId: 'extra_ss_exact' }
+        );
+      } else if (isNoMatch && reasonLower.includes('variant available') && compCount > 1) {
+        addFinding(
+          'warn',
+          'Posibles capturas de más en Variante',
+          `Se detectaron ${compCount} imágenes en Competitor. Si solo se necesita la imagen del producto variante (sin capturas extra de búsqueda), reasigna para limpiarlas.`,
+          { tab: 'reassign', reassignIssueId: 'extra_ss_variant' }
+        );
       } else if ((isNoMatch || isNotSure) && reasonLower.includes('item not available') && compCount < 3) {
         addFinding(
           'warn',
@@ -1306,7 +1338,7 @@
 
     let summary = 'Sin errores automáticos detectados. Verifica manualmente los screenshots (idioma inglés, timestamp visible, sin pop-ups) y atributos antes de aprobar.';
     if (recommendedAction === 'reassign') {
-      summary = 'Faltan capturas requeridas: revisa screenshots y reasigna si aplica.';
+      summary = 'Problema detectado en la cantidad de capturas: revisa screenshots y reasigna si aplica.';
     } else if (findings.length > 0) {
       const errCount = findings.filter((f) => f.severity === 'error').length;
       const warnCount = findings.filter((f) => f.severity === 'warn').length;

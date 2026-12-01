@@ -116,6 +116,13 @@
     });
     copyQuick(text, 'Reasignación (Pop-ups)');
   });
+  document.getElementById('copyReassignExtraVariant')?.addEventListener('click', () => {
+    const text = Catalog.buildReassignComment({
+      issueIds: ['extra_ss_variant'],
+      includeResubmitReminder: false,
+    });
+    copyQuick(text, 'Reasignación (Capturas de más · Variante)');
+  });
 
   init();
 })();

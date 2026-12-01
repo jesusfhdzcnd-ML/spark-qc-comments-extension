@@ -1259,7 +1259,7 @@
             </label>
             <div class="section-title" style="margin-top:2px;">Recomendaciones adicionales de QC (opcional · Lineamiento #2)</div>
             <div class="chip-grid" id="sqc-reassign-extra"></div>
-            <input type="text" class="field-input" id="sqc-reassign-custom" placeholder="Observación extra en inglés (opcional)">
+            <input type="text" class="field-input" id="sqc-reassign-custom" placeholder="Detalle extra en inglés (ej. Twin-XL is different from Full-XL)">
           </div>
         </div>
 
