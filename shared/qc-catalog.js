@@ -85,80 +85,80 @@
       id: 'spanish_ss',
       label: 'Screenshot en español',
       hint: 'Tabla #1: Reasignar sin revisar otros atributos',
-      enText: 'the uploaded screenshot is in Spanish (all screenshots must be in English)',
+      enText: 'Screenshot is in Spanish (must be in English)',
     },
     {
       id: 'missing_timestamp',
       label: 'Sin timestamp visible',
       hint: 'Tabla #2–#3: Reasignar; fecha/hora del sistema deben ser legibles',
-      enText: 'the screenshot is missing a clearly visible system date/time timestamp',
+      enText: 'Screenshot is missing a visible timestamp',
     },
     {
       id: 'popups_blocking',
       label: 'Pop-ups / banners tapando',
       hint: 'Lineamiento #1: Eliminar ZIP, cookies, ubicación o promos antes de capturar',
-      enText: 'pop-ups or banners are blocking relevant product information',
+      enText: 'Pop-ups/banners are blocking product info',
     },
     {
       id: 'blurry_unreadable',
       label: 'Borroso / cortado / ilegible',
       hint: 'Todos los screenshots deben ser claros y legibles',
-      enText: 'the screenshot is blurry, cropped, or unreadable',
+      enText: 'Screenshot is blurry, cropped, or unreadable',
     },
     {
       id: 'missing_info',
       label: 'Falta info clave del producto',
       hint: 'Deben verse título, imagen, precio y especificaciones clave',
-      enText: 'relevant product information (title, image, price, or key specifications) is not visible in the screenshot',
+      enText: 'Key product info (title, image, price, or specs) is not visible',
     },
     {
       id: 'missing_ref_ss',
       label: 'Falta captura de Walmart (Ref)',
       hint: '§12.7: Reference images requeridas en toda tarea',
-      enText: 'the required Walmart reference page screenshot is missing',
+      enText: 'Missing Walmart reference screenshot',
     },
     {
       id: 'missing_comp_ss',
       label: 'Falta captura de Competidor',
       hint: '§12.7: Competitor images requeridas salvo Reference Page Problem',
-      enText: 'the required competitor page screenshot is missing',
+      enText: 'Missing competitor screenshot',
     },
     {
       id: 'missing_search_ss',
       label: 'Faltan 2 SS Google + 1 SS Comp',
       hint: '§12.7: Not Found / Not Sure requieren 2 SS de Google + 1 SS de búsqueda en competidor',
-      enText: 'the required 2 Google search screenshots and/or 1 competitor search screenshot are missing',
+      enText: 'Missing required 2 Google search + 1 competitor search screenshots',
     },
   ]);
 
   const REASSIGN_POPUP_TYPES = Object.freeze([
-    { id: 'zip', label: 'Código postal (ZIP)', enText: 'ZIP/postal code prompts' },
-    { id: 'cookies', label: 'Cookies', enText: 'cookie consent banners' },
-    { id: 'location', label: 'Ubicación de tienda', enText: 'store location banners' },
-    { id: 'promo', label: 'Promociones / banners', enText: 'promotional overlays' },
-    { id: 'login', label: 'Ventana de login / registro', enText: 'login/sign-up pop-ups' },
+    { id: 'zip', label: 'Código postal (ZIP)', enText: 'ZIP code' },
+    { id: 'cookies', label: 'Cookies', enText: 'cookies' },
+    { id: 'location', label: 'Ubicación de tienda', enText: 'location banner' },
+    { id: 'promo', label: 'Promociones / banners', enText: 'promos' },
+    { id: 'login', label: 'Ventana de login / registro', enText: 'login modal' },
   ]);
 
   const REASSIGN_EXTRA_RECOMMENDATIONS = Object.freeze([
     {
       id: 'recheck_rubric',
       label: 'Revisar también Match Type / rúbrica',
-      enText: 'please also review your Match Type / rubric selection',
+      enText: 'review Match type',
     },
     {
       id: 'recheck_comment_note',
       label: 'Revisar formato de comentarios y Notes',
-      enText: 'please also verify Match type comments and Notes follow the standard format (Points 5–7 exact wording or Section 3 WM:/OC: format)',
+      enText: 'check Match type comments & Notes format',
     },
     {
       id: 'recheck_newcv',
       label: 'Revisar Competitor Listing Checks',
-      enText: 'please also verify Availability, Price point availability, Brand check, and Seller/publisher fields',
+      enText: 'verify Competitor listing checks',
     },
     {
       id: 'recheck_reason_code',
       label: 'Verificar Blank vs Item Not Available',
-      enText: 'please also verify Reason code tags (use Blank for Exact Match even when Out of Stock; use Item Not Available only when the exact product does not exist)',
+      enText: 'check Reason code (Blank for Exact Match/OOS)',
     },
   ]);
 
@@ -166,37 +166,37 @@
     {
       id: 'exact_even_oos',
       label: 'Exact Match aunque esté Out of Stock',
-      enText: 'the exact same product with matching attributes exists on the competitor page (even if Out of Stock, it is still an Exact Match)',
+      enText: 'exact product matches — still Exact Match when Out of Stock',
     },
     {
       id: 'attr_mismatch',
       label: 'Atributos no coinciden (WM vs OC)',
-      enText: 'key product attributes do not match between Walmart and the competitor listing',
+      enText: 'key attributes differ',
     },
     {
       id: 'missing_attr',
       label: 'Atributos faltantes / ambiguos (Not Sure)',
-      enText: 'primary or mandatory product attributes are missing or contradicting on the listing and cannot be verified',
+      enText: 'key attributes are missing/ambiguous',
     },
     {
       id: 'condition_mismatch',
       label: 'Condición distinta (New vs Refurbished/Used)',
-      enText: 'the product condition does not match (e.g., New vs Refurbished/Used/Open Box)',
+      enText: 'condition differs — New vs Refurbished/Used/Open Box',
     },
     {
       id: 'brand_vs_seller',
       label: 'Es vendedor/revendedor (Seller), no marca distinta',
-      enText: 'the competitor name is a reseller/seller of the same brand rather than a different manufacturer',
+      enText: 'competitor is a Seller of the same brand, not a different manufacturer',
     },
     {
       id: 'size_tolerance',
       label: 'Tolerancia de tamaño (§1.1)',
-      enText: 'the dimension variance is evaluated under the project size tolerance rules',
+      enText: 'per size tolerance rules',
     },
     {
       id: 'page_404',
       label: 'Página 404 / redirección / búsqueda',
-      enText: 'the page returns a 404 error, redirects to the homepage, or shows search results instead of a product page',
+      enText: 'page returns 404/redirect/search results',
     },
   ]);
 
@@ -207,49 +207,49 @@
       group: 'comments',
       label: 'Punto 5: Exact Match texto exacto',
       hint: '"Product and its attributes are matching" sin texto extra (no usar §12.2)',
-      enText: 'Updated Match type comments to the exact required Point 5 wording: "Product and its attributes are matching" (no extra explanations or additions)',
+      enText: 'Match type comments: use exact wording "Product and its attributes are matching" (no extra text)',
     },
     {
       id: 'pt6_comp404_wording',
       group: 'comments',
       label: 'Punto 6: Competitor 404 texto exacto',
       hint: '"Competitor 404 error" sin texto extra',
-      enText: 'Updated Match type comments to the exact required Point 6 wording: "Competitor 404 error" (no extra text)',
+      enText: 'Match type comments: use exact wording "Competitor 404 error" (no extra text)',
     },
     {
       id: 'pt7_wm404_wording',
       group: 'comments',
       label: 'Punto 7: Walmart 404 texto exacto',
       hint: '"Walmart 404 error" sin texto extra',
-      enText: 'Updated Match type comments to the exact required Point 7 wording: "Walmart 404 error" (no extra text)',
+      enText: 'Match type comments: use exact wording "Walmart 404 error" (no extra text)',
     },
     {
       id: 'sec3_incorrect_format',
       group: 'comments',
       label: '§3: Formato Incorrect/No Match (WM:/OC:)',
       hint: '"Product attributes are different (WM: ... , OC: ...)" o "Products are Different"',
-      enText: 'Corrected Match type comments to follow the required Section 3 V3 format specifying differing attributes ("Product attributes are different (WM: [Attribute] is [Value], OC: [Attribute] is [Value])" or "Products are Different")',
+      enText: 'Match type comments: follow Section 3 format ("Product attributes are different (WM: ..., OC: ...)" / "Products are Different")',
     },
     {
       id: 'not_found_format',
       group: 'comments',
       label: '§3: Formato Not Found estándar',
       hint: '"Item Not Available On Competitor" o "Different [Attr] Available On Competitor"',
-      enText: 'Corrected Match type comments to the standard Not Found format (e.g., "Item Not Available On Competitor" or "Different [Attribute] Available On Competitor")',
+      enText: 'Match type comments: use standard Not Found format (e.g., "Item Not Available On Competitor")',
     },
     {
       id: 'not_sure_format',
       group: 'comments',
       label: '§3: Formato Not Sure estándar',
       hint: '"Info not sufficient on competitor/reference page", "No Description...", "Multiple product variants..."',
-      enText: 'Corrected Match type comments to the standard Not Sure wording (e.g., "Info not sufficient on competitor page" / "Info not sufficient in reference page")',
+      enText: 'Match type comments: use standard Not Sure wording (e.g., "Info not sufficient on competitor page")',
     },
     {
       id: 'client_exclusive_comment',
       group: 'comments',
       label: '§4.1: Quitada mención "exclusive"',
       hint: 'No marcar marcas como exclusivas del cliente en el comentario',
-      enText: 'Removed client-exclusive brand mention from the comment per Section 4.1 guidelines',
+      enText: 'Removed "exclusive" brand mention from comment (§4.1)',
     },
 
     // notes
@@ -258,35 +258,35 @@
       group: 'notes',
       label: 'Punto 5: Note = N/A (Exact Match)',
       hint: 'Exact Match siempre lleva Note = N/A',
-      enText: 'Updated Notes to "N/A" as required for Exact Match (Point 5)',
+      enText: 'Notes: set to "N/A" (Exact Match)',
     },
     {
       id: 'note_comp404',
       group: 'notes',
       label: 'Punto 6: Note = Comp 404',
       hint: 'Competitor 404 error siempre lleva Note = Comp 404',
-      enText: 'Updated Notes to "Comp 404" as required for Competitor 404 error (Point 6)',
+      enText: 'Notes: set to "Comp 404"',
     },
     {
       id: 'note_wm404',
       group: 'notes',
       label: 'Punto 7: Note = WM 404',
       hint: 'Walmart 404 error siempre lleva Note = WM 404',
-      enText: 'Updated Notes to "WM 404" as required for Walmart 404 error (Point 7)',
+      enText: 'Notes: set to "WM 404"',
     },
     {
       id: 'note_not_found_na',
       group: 'notes',
       label: '§3: Note = N/A (Not Found)',
       hint: 'Unavailable / Not found lleva Note = N/A',
-      enText: 'Updated Notes to "N/A" as required for Unavailable / Not Found tasks',
+      enText: 'Notes: set to "N/A" (Not Found)',
     },
     {
       id: 'note_keyword_format',
       group: 'notes',
       label: '§3.2: Note con keyword oficial (|)',
       hint: 'Color, Size, Model, Count, Pack, etc., unidos con |',
-      enText: 'Corrected Notes to use the official client attribute keyword(s) (e.g., Color, Size, Model, Pack) joined with "|" instead of free text',
+      enText: 'Notes: use official attribute keyword(s) joined with "|"',
     },
 
     // reason_code
@@ -295,21 +295,21 @@
       group: 'reason_code',
       label: 'Lineamiento #5: Exact Match → Blank',
       hint: 'Exact Match (disponible o Out of Stock) usa Blank, NUNCA Item Not Available',
-      enText: 'Corrected Reason code tags to "Blank" — per Guideline #5, an Exact Match (including Out of Stock) must use "Blank", not "Item Not Available"',
+      enText: 'Reason code: set to "Blank" (Exact Match/OOS uses Blank, not Item Not Available)',
     },
     {
       id: 'rc_item_not_available',
       group: 'reason_code',
       label: 'Lineamiento #5: Item Not Available',
       hint: 'Solo cuando no existe el producto exacto en el competidor',
-      enText: 'Corrected Reason code tags to "Item Not Available" because the exact product could not be found on the competitor site',
+      enText: 'Reason code: set to "Item Not Available" (exact item not found)',
     },
     {
       id: 'rc_variant_available',
       group: 'reason_code',
       label: 'Lineamiento #5: Variant Available',
       hint: 'Existe una variante (talla, color, sabor, aroma, count u onzas)',
-      enText: 'Corrected Reason code tags to "Variant Available" because a variant differing in size, color, flavor, scent, count, or ounce exists on the competitor site',
+      enText: 'Reason code: set to "Variant Available" (only a variant exists)',
     },
 
     // search_url
@@ -318,42 +318,42 @@
       group: 'search_url',
       label: 'URL de búsqueda → URL directa',
       hint: 'No pegar URL de resultados de búsqueda; usar el enlace directo al producto',
-      enText: 'Corrected Competitor URL to the direct product listing URL rather than a search results page URL',
+      enText: 'Competitor URL: use direct product URL, not search results',
     },
     {
       id: 'url_not_mx',
       group: 'search_url',
       label: 'Competidor fuera de alcance (solo MX)',
       hint: 'Solo sitios mexicanos permitidos; US/CA/CN están fuera de alcance',
-      enText: 'Corrected Competitor URL because listings outside the approved Mexican competitor sites (US/CA/CN) are out of scope',
+      enText: 'Competitor URL: must be an approved MX competitor (US/CA/CN out of scope)',
     },
     {
       id: 'url_not_google_not_found',
       group: 'search_url',
       label: 'Not Found / Not Sure → Google.com',
       hint: '§12: En CV usar google.com cuando no hay producto exacto ni variante aplicable',
-      enText: 'Updated Competitor URL to Google.com as specified in Section 12 for Not Found / Not Sure / Reference error tasks',
+      enText: 'Competitor URL: set to Google.com for Not Found/Not Sure/Ref error',
     },
     {
       id: 'search_keyword_not_en',
       group: 'search_url',
       label: 'Search keyword debe ir en inglés (§12.4)',
       hint: 'El campo Search keyword siempre debe estar en inglés',
-      enText: 'Corrected Search keyword to English as required by Section 12.4',
+      enText: 'Search keyword: must be in English (§12.4)',
     },
     {
       id: 'search_source_wrong',
       group: 'search_url',
       label: 'Source of search corregido (§12.4)',
       hint: 'Marcar los métodos reales usados (sin usar LLMs para Exact Match)',
-      enText: 'Corrected Source of search selections to accurately reflect the search methods used',
+      enText: 'Source of search: updated to match search methods used',
     },
     {
       id: 'explanation_incomplete',
       group: 'search_url',
       label: 'Explanation corregida (§12.6)',
       hint: 'Justificar atributo por atributo en inglés',
-      enText: 'Updated Explanation / supporting comments to clearly justify the attribute-by-attribute comparison in English',
+      enText: 'Explanation: updated to reflect attribute comparison',
     },
 
     // policy
@@ -362,21 +362,21 @@
       group: 'policy',
       label: '§4.6: Ignorar ensamblado/precio/reseñas',
       hint: 'No comparar precio, dimensiones/peso ensamblado, reseñas, 1P/3P ni # de imágenes',
-      enText: 'Corrected evaluation because price, assembled dimensions/weight, reviews, seller type (1P/3P), and image count/angle must be ignored per Section 4.6',
+      enText: 'Ignored price, assembled dimensions/weight, reviews, 1P/3P, and image count (§4.6)',
     },
     {
       id: 'mandatory_cat_attrs',
       group: 'policy',
       label: '§7: Atributos obligatorios de categoría',
       hint: 'Jewelry, Furniture, Apparel/Shoes, Toys, Tyres, Mattresses, TVs, Cell phones, Grills',
-      enText: 'Corrected evaluation per Section 7 mandatory category attributes (every listed attribute for this category must match or be marked Not Sure if missing)',
+      enText: 'Evaluated per Section 7 mandatory category attributes',
     },
     {
       id: 'brand_manufacturer',
       group: 'policy',
       label: '§4.1: Compatible / repuesto de otro fabricante',
       hint: 'Productos de otra marca ("compatible con" / "repuesto para") son No Match directo',
-      enText: 'Corrected Match type to No Match / Incorrect Match per Section 4.1 because the competitor item is manufactured by a different brand (compatible/replacement part)',
+      enText: "Competitor item is another manufacturer's compatible/replacement product (§4.1)",
     },
   ]);
 
@@ -420,22 +420,22 @@
     {
       id: 'approve_standard',
       label: 'Aprobación estándar completa',
-      text: 'All screenshots, rubric selection, standardized comments, Notes, and competitor listing checks comply with Project Spark QC guidelines.',
+      text: 'All screenshots, Match type, comments, Notes, and listing checks are correct.',
     },
     {
       id: 'approve_exact_oos',
       label: 'Aprobado — Exact Match (Out of Stock + Blank)',
-      text: 'Verified Exact Match for an out-of-stock competitor item: Match type, exact Point 5 wording, Note (N/A), Availability (No), Reason code (Blank), and clean screenshots all follow guidelines.',
+      text: 'Verified Exact Match (OOS): Point 5 comment, Note (N/A), Availability (No), Reason code (Blank), and screenshots are correct.',
     },
     {
       id: 'approve_no_match',
       label: 'Aprobado — No Match / Variante correcta',
-      text: 'Verified No Match evaluation: differing attributes follow Section 3 format, Note uses the official keyword, competitor listing checks are N/A (Brand check verified), and required search screenshots are complete.',
+      text: 'Verified No Match: Section 3 format, Note keyword, checks (NA / Brand check), and search screenshots are complete.',
     },
     {
       id: 'approve_404',
       label: 'Aprobado — 404 (Puntos 6–7)',
-      text: 'Verified 404 page error classification with exact required Point 6/7 comment and Note wording and clear error screenshot.',
+      text: 'Verified 404 classification, exact Point 6/7 wording, Note, and error screenshot.',
     },
     {
       id: 'approve_empty',
@@ -616,6 +616,15 @@
     return /[.!?]$/.test(s) ? s : `${s}.`;
   }
 
+  function appendThankYou(text, separator = ' ') {
+    const clean = normalizeText(text);
+    if (!clean) return '';
+    if (/(?:^|\b)(?:thank\s+you|thanks)[.!]?$/i.test(clean)) {
+      return clean;
+    }
+    return `${clean}${separator}Thank you.`;
+  }
+
   function buildReassignComment(options) {
     const opts = options || {};
     const issueIds = Array.isArray(opts.issueIds) ? opts.issueIds : [];
@@ -634,9 +643,7 @@
           .filter(Boolean)
           .map((p) => p.enText);
         if (popups.length > 0) {
-          issuePhrases.push(
-            `pop-ups or banners (${joinEnglishList(popups)}) are blocking relevant product information`
-          );
+          issuePhrases.push(`Pop-ups/banners (${joinEnglishList(popups)}) are blocking product info`);
           continue;
         }
       }
@@ -649,38 +656,37 @@
         .filter(Boolean)
         .map((p) => p.enText);
       if (popups.length > 0) {
-        issuePhrases.push(
-          `pop-ups or banners (${joinEnglishList(popups)}) are blocking relevant product information`
-        );
+        issuePhrases.push(`Pop-ups/banners (${joinEnglishList(popups)}) are blocking product info`);
       }
     }
 
     const sentences = [];
     if (issuePhrases.length > 0) {
-      sentences.push(
-        `Reassigning task due to screenshot error(s): ${joinEnglishList(issuePhrases)}.`
+      const formattedIssues = issuePhrases.map((phrase, idx) =>
+        idx === 0 ? capitalizeFirst(phrase) : phrase.charAt(0).toLowerCase() + phrase.slice(1)
       );
+      sentences.push(`${formattedIssues.join('; ')}.`);
     }
 
     if (includeResubmitReminder && (issuePhrases.length > 0 || extraRecIds.length > 0 || customNote)) {
       sentences.push(
-        'Please remove all pop-ups/banners, re-upload clear screenshots with the timestamp clearly visible and all relevant product information shown, and re-check all attributes before resubmitting.'
+        'Please upload clear English screenshots without pop-ups, with the timestamp visible, and re-check all attributes before resubmitting.'
       );
     }
 
     const extraPhrases = extraRecIds
       .map((id) => REASSIGN_EXTRA_RECOMMENDATIONS.find((r) => r.id === id))
       .filter(Boolean)
-      .map((r) => capitalizeFirst(r.enText));
+      .map((r) => r.enText);
     if (extraPhrases.length > 0) {
-      sentences.push(`Additionally, ${extraPhrases.map((p) => p.charAt(0).toLowerCase() + p.slice(1)).join('; ')}.`);
+      sentences.push(`Also please ${joinEnglishList(extraPhrases)}.`);
     }
 
     if (customNote) {
       sentences.push(ensurePeriod(customNote));
     }
 
-    return sentences.join(' ');
+    return appendThankYou(sentences.join(' '));
   }
 
   function buildRejectComment(options) {
@@ -699,50 +705,35 @@
     // 1. Match Type correction
     const fromType = normalizeText(matchChange && matchChange.from);
     const toType = normalizeText(matchChange && matchChange.to);
+    const reasons = matchReasonIds
+      .map((id) => REJECT_MATCH_REASONS.find((r) => r.id === id))
+      .filter(Boolean)
+      .map((r) => r.enText);
+    const attrDiffs = attributes
+      .filter((r) => r.attr || r.wm || r.oc)
+      .map((r) => {
+        const name = r.attr || 'Attribute';
+        if (r.wm || r.oc) {
+          return `${name}: WM ${r.wm || 'N/A'} vs OC ${r.oc || 'N/A'}`;
+        }
+        return name;
+      });
+    const detailParts = [...reasons, ...attrDiffs];
+
     if (toType && fromType && fromType !== toType) {
-      let clause = `Corrected Match type from "${fromType}" to "${toType}"`;
-      const reasons = matchReasonIds
-        .map((id) => REJECT_MATCH_REASONS.find((r) => r.id === id))
-        .filter(Boolean)
-        .map((r) => r.enText);
-      if (reasons.length > 0) {
-        clause += ` because ${joinEnglishList(reasons)}`;
-      }
-      const attrDiffs = attributes
-        .filter((r) => r.attr || r.wm || r.oc)
-        .map((r) => {
-          const name = r.attr || 'Attribute';
-          if (r.wm || r.oc) {
-            return `${name} (WM: ${r.wm || 'not mentioned'} vs OC: ${r.oc || 'not mentioned'})`;
-          }
-          return name;
-        });
-      if (attrDiffs.length > 0) {
-        clause += ` [${attrDiffs.join('; ')}]`;
+      let clause = `Match type: ${fromType} -> ${toType}`;
+      if (detailParts.length > 0) {
+        clause += ` (${detailParts.join('; ')})`;
       }
       clauses.push(ensurePeriod(clause));
-    } else if (matchReasonIds.length > 0 || attributes.length > 0) {
-      const reasons = matchReasonIds
-        .map((id) => REJECT_MATCH_REASONS.find((r) => r.id === id))
-        .filter(Boolean)
-        .map((r) => r.enText);
-      const attrDiffs = attributes
-        .filter((r) => r.attr || r.wm || r.oc)
-        .map((r) => {
-          const name = r.attr || 'Attribute';
-          if (r.wm || r.oc) {
-            return `${name} (WM: ${r.wm || 'not mentioned'} vs OC: ${r.oc || 'not mentioned'})`;
-          }
-          return name;
-        });
-      let clause = '';
-      if (reasons.length > 0) {
-        clause = `Corrected rubric evaluation because ${joinEnglishList(reasons)}`;
+    } else if (detailParts.length > 0) {
+      let clause = 'Rubric';
+      if (reasons.length > 0 && attrDiffs.length > 0) {
+        clause = `Rubric: ${reasons.join('; ')} (${attrDiffs.join('; ')})`;
+      } else if (reasons.length > 0) {
+        clause = `Rubric: ${reasons.join('; ')}`;
       } else {
-        clause = 'Corrected attribute comparison';
-      }
-      if (attrDiffs.length > 0) {
-        clause += `: ${attrDiffs.join('; ')}`;
+        clause = `Attributes: ${attrDiffs.join('; ')}`;
       }
       clauses.push(ensurePeriod(clause));
     }
@@ -752,7 +743,7 @@
       const item = REJECT_ISSUES.find((x) => x.id === id);
       if (!item) continue;
       if (id === 'note_keyword_format' && correctedNote) {
-        clauses.push(`Corrected Notes to "${correctedNote}" using the official client attribute keyword(s) joined with "|".`);
+        clauses.push(`Notes: set to "${correctedNote}" (official keyword format).`);
       } else {
         clauses.push(ensurePeriod(item.enText));
       }
@@ -764,7 +755,7 @@
       return item && item.group === 'notes';
     });
     if (correctedNote && !hasNoteIssueSelected) {
-      clauses.push(`Updated Notes to "${correctedNote}".`);
+      clauses.push(`Notes: set to "${correctedNote}".`);
     }
 
     // 3. Competitor Listing Checks corrections
@@ -775,14 +766,15 @@
       const toVal = normalizeText(corr.to);
       const fromVal = normalizeText(corr.from);
       if (!toVal) continue;
+      const shortLabel = field.id === 'pricePoint' ? 'Price point' : field.label;
       if (fromVal && fromVal !== toVal) {
-        checkParts.push(`${field.label} (${fromVal} -> ${toVal})`);
+        checkParts.push(`${shortLabel} (${fromVal} -> ${toVal})`);
       } else {
-        checkParts.push(`${field.label} -> ${toVal}`);
+        checkParts.push(`${shortLabel} -> ${toVal}`);
       }
     }
     if (checkParts.length > 0) {
-      clauses.push(`Corrected Competitor listing checks: ${checkParts.join(', ')}.`);
+      clauses.push(`Checks: ${checkParts.join(', ')}.`);
     }
 
     // 4. Custom note
@@ -792,9 +784,9 @@
 
     if (!clauses.length) return '';
     if (formatStyle === 'bullets') {
-      return clauses.map((c) => `- ${c}`).join('\n');
+      return appendThankYou(clauses.map((c) => `- ${c}`).join('\n'), '\n');
     }
-    return clauses.join(' ');
+    return appendThankYou(clauses.join(' '), ' ');
   }
 
   function buildApproveComment(options) {
@@ -809,7 +801,8 @@
     if (customNote) {
       parts.push(ensurePeriod(customNote));
     }
-    return parts.join(' ');
+    if (!parts.length) return '';
+    return appendThankYou(parts.join(' '));
   }
 
   function buildAnnotatorFix(options) {

@@ -8,14 +8,16 @@ const require = createRequire(import.meta.url);
 const EXT_DIR = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const Catalog = require(path.join(EXT_DIR, 'shared', 'qc-catalog.js'));
 
-test('buildReassignComment handles single and multiple screenshot issues + popups + resubmit reminder', () => {
+test('buildReassignComment is compact, omits verbose prefixes, and ends with Thank you.', () => {
   const spanish = Catalog.buildReassignComment({
     issueIds: ['spanish_ss'],
     includeResubmitReminder: true,
   });
-  assert.match(spanish, /screenshot is in Spanish/i);
-  assert.match(spanish, /timestamp clearly visible/i);
-  assert.match(spanish, /re-check all attributes before resubmitting/i);
+  assert.doesNotMatch(spanish, /Reassigning task due to/i);
+  assert.match(spanish, /^Screenshot is in Spanish \(must be in English\)\./);
+  assert.match(spanish, /timestamp visible/i);
+  assert.match(spanish, /re-check all attributes before resubmitting\./i);
+  assert.match(spanish, /Thank you\.$/);
 
   const multi = Catalog.buildReassignComment({
     issueIds: ['missing_timestamp', 'popups_blocking'],
@@ -24,14 +26,14 @@ test('buildReassignComment handles single and multiple screenshot issues + popup
     extraRecIds: ['recheck_rubric'],
     customNote: 'Also verify color attribute',
   });
-  assert.match(multi, /missing a clearly visible system date\/time timestamp/i);
-  assert.match(multi, /ZIP\/postal code prompts and cookie consent banners/i);
-  assert.doesNotMatch(multi, /re-upload clear screenshots/i);
-  assert.match(multi, /review your Match Type \/ rubric selection/i);
-  assert.match(multi, /Also verify color attribute\.$/);
+  assert.doesNotMatch(multi, /Reassigning task due to/i);
+  assert.match(multi, /^Screenshot is missing a visible timestamp; pop-ups\/banners \(ZIP code and cookies\) are blocking product info\./);
+  assert.doesNotMatch(multi, /re-check all attributes before resubmitting/i);
+  assert.match(multi, /Also please review Match type\./);
+  assert.match(multi, /Also verify color attribute\. Thank you\.$/);
 });
 
-test('buildRejectComment combines Match Type change, WM/OC diffs, Points 5-7, Reason Code, and NEW CV checks', () => {
+test('buildRejectComment is compact, supports paragraph & bullets, and ends with Thank you.', () => {
   const paragraph = Catalog.buildRejectComment({
     formatStyle: 'paragraph',
     matchChange: { from: 'No Match', to: 'Exact Match' },
@@ -45,12 +47,12 @@ test('buildRejectComment combines Match Type change, WM/OC diffs, Points 5-7, Re
     customNote: 'Verified identical model number',
   });
 
-  assert.match(paragraph, /Corrected Match type from "No Match" to "Exact Match"/);
-  assert.match(paragraph, /even if Out of Stock/);
+  assert.match(paragraph, /Match type: No Match -> Exact Match/);
+  assert.match(paragraph, /still Exact Match when Out of Stock/);
   assert.match(paragraph, /Product and its attributes are matching/);
-  assert.match(paragraph, /Reason code tags to "Blank"/);
-  assert.match(paragraph, /Availability \(NA -> No\), Price point availability \(NA -> Yes\), Seller \/ publisher \(NA -> Seller\)/);
-  assert.match(paragraph, /Verified identical model number\.$/);
+  assert.match(paragraph, /Reason code: set to "Blank"/);
+  assert.match(paragraph, /Checks: Availability \(NA -> No\), Price point \(NA -> Yes\), Seller \/ publisher \(NA -> Seller\)\./);
+  assert.match(paragraph, /Verified identical model number\. Thank you\.$/);
 
   const bullets = Catalog.buildRejectComment({
     formatStyle: 'bullets',
@@ -61,16 +63,20 @@ test('buildRejectComment combines Match Type change, WM/OC diffs, Points 5-7, Re
   });
 
   const lines = bullets.split('\n');
-  assert.ok(lines.length >= 3);
-  assert.ok(lines.every((l) => l.startsWith('- ')));
-  assert.match(bullets, /Color \(WM: Pink vs OC: Green\)/);
-  assert.match(bullets, /Corrected Notes to "Color"/);
+  assert.ok(lines.length >= 4);
+  assert.equal(lines[lines.length - 1], 'Thank you.');
+  assert.ok(lines.slice(0, -1).every((l) => l.startsWith('- ')));
+  assert.match(bullets, /Color: WM Pink vs OC Green/);
+  assert.match(bullets, /Notes: set to "Color"/);
 });
 
-test('buildApproveComment returns standard and empty templates correctly', () => {
+test('buildApproveComment is compact, ends with Thank you., and keeps empty template empty', () => {
   const std = Catalog.buildApproveComment({ templateId: 'approve_standard', customNote: 'Clean task' });
-  assert.match(std, /comply with Project Spark QC guidelines\./);
-  assert.match(std, /Clean task\.$/);
+  assert.match(std, /All screenshots, Match type, comments, Notes, and listing checks are correct\./);
+  assert.match(std, /Clean task\. Thank you\.$/);
+
+  const noDup = Catalog.buildApproveComment({ templateId: 'approve_standard', customNote: 'All good. Thank you.' });
+  assert.doesNotMatch(noDup, /Thank you\.\s*Thank you\.$/);
 
   const empty = Catalog.buildApproveComment({ templateId: 'approve_empty' });
   assert.equal(empty, '');
