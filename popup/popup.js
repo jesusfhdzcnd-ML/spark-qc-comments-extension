@@ -123,6 +123,13 @@
     });
     copyQuick(text, 'Reasignación (Capturas de más · Variante)');
   });
+  document.getElementById('copyReassignMenus')?.addEventListener('click', () => {
+    const text = Catalog.buildReassignComment({
+      issueIds: ['unexpanded_menus'],
+      includeResubmitReminder: true,
+    });
+    copyQuick(text, 'Reasignación (Menús sin desplegar)');
+  });
 
   init();
 })();

@@ -256,6 +256,14 @@ test('buildReassignComment supports excess screenshot cases including variant ex
   });
   assert.match(generalExtra, /^More screenshots than necessary were uploaded/);
   assert.match(generalExtra, /Thank you\.$/);
+
+  const unexpanded = Catalog.buildReassignComment({
+    issueIds: ['unexpanded_menus'],
+    includeResubmitReminder: true,
+  });
+  assert.doesNotMatch(unexpanded, /Reassigning task due to/i);
+  assert.match(unexpanded, /^Product menus\/sections \(e\.g\., specifications, details, or dropdowns\) were not expanded before taking the screenshot\./);
+  assert.match(unexpanded, /Thank you\.$/);
 });
 
 test('auditCosmoTask detects excess screenshots on Exact Match and Variant Available', () => {

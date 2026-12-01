@@ -147,6 +147,12 @@
       hint: 'Se adjuntaron más screenshots de los requeridos o repetidos (reasignar)',
       enText: 'More screenshots than necessary were uploaded; please keep only the required product image(s)',
     },
+    {
+      id: 'unexpanded_menus',
+      label: 'Faltó desplegar menús / especificaciones',
+      hint: 'No se desplegaron menús, acordeones, pestañas o especificaciones del producto antes de capturar (reasignar)',
+      enText: 'Product menus/sections (e.g., specifications, details, or dropdowns) were not expanded before taking the screenshot',
+    },
   ]);
 
   const REASSIGN_POPUP_TYPES = Object.freeze([
@@ -571,7 +577,7 @@
   const QC_QUICK_GUIDE_SECTIONS = Object.freeze([
     {
       title: '1. Errores en Screenshots → Reasignar automáticamente',
-      text: 'Si el screenshot está en español (Tabla #1), le falta el timestamp (Tabla #2–#3), tiene pop-ups/banners (ZIP, cookies, ubicación, promos), está borroso, falta info clave o hay capturas de más o innecesarias: NO revises rúbricas ni formato; reasigna para que corrijan los screenshots. Al recibir reasignación, el anotador debe revisar TODOS los atributos y observaciones.',
+      text: 'Si el screenshot está en español (Tabla #1), le falta el timestamp (Tabla #2–#3), tiene pop-ups/banners (ZIP, cookies, ubicación, promos), está borroso, falta info clave, hay menús o especificaciones sin desplegar, o hay capturas de más o innecesarias: NO revises rúbricas ni formato; reasigna para que corrijan los screenshots. Al recibir reasignación, el anotador debe revisar TODOS los atributos y observaciones.',
     },
     {
       title: '2. Errores en Rúbricas o Comentarios → Corregir y Rechazar',
