@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spark QC</title>
+  <link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="Spark QC" class="brand-icon">
+        <div>
+          <h1 class="brand-title">Spark QC</h1>
+          <div id="tabStatus" class="tab-status">Comprobando pestaña...</div>
+        </div>
+      </div>
+      <kbd class="kbd" title="Atajo de teclado">Alt+Shift+Q</kbd>
+    </header>
+
+    <section class="card">
+      <button id="btnOpenPanel" class="btn-primary" type="button">
+        Abrir Panel QC Flotante
+      </button>
+      <div class="quick-tabs">
+        <button class="tab-pill tab-amber" data-tab="reassign" type="button">Reasignar (SS)</button>
+        <button class="tab-pill tab-rose" data-tab="reject" type="button">Rechazar</button>
+        <button class="tab-pill tab-emerald" data-tab="approve" type="button">Aprobar</button>
+        <button class="tab-pill tab-cyan" data-tab="fix" type="button">Corregir</button>
+      </div>
+      <label class="toggle-row">
+        <span>Mostrar botón flotante QC en Cosmo</span>
+        <input id="optFloatingLauncher" type="checkbox" checked>
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Copia rápida (1 clic · Puntos 5–7 y SS)</div>
+      <div class="copy-grid">
+        <button id="copyExactComment" class="copy-btn" type="button">
+          <strong>Punto 5 · Exact Match (Comment)</strong>
+          <span>Product and its attributes are matching</span>
+        </button>
+        <button id="copyExactNote" class="copy-btn" type="button">
+          <strong>Punto 5 · Exact Match (Note)</strong>
+          <span>N/A</span>
+        </button>
+        <button id="copyComp404" class="copy-btn" type="button">
+          <strong>Punto 6 · Competitor 404</strong>
+          <span>Competitor 404 error | Note: Comp 404</span>
+        </button>
+        <button id="copyWm404" class="copy-btn" type="button">
+          <strong>Punto 7 · Walmart 404</strong>
+          <span>Walmart 404 error | Note: WM 404</span>
+        </button>
+        <button id="copyReassignSpanish" class="copy-btn" type="button">
+          <strong>Reasignar · SS en español</strong>
+          <span>Reassigning task: screenshot in Spanish...</span>
+        </button>
+        <button id="copyReassignTimestamp" class="copy-btn" type="button">
+          <strong>Reasignar · Sin timestamp</strong>
+          <span>Reassigning task: missing timestamp...</span>
+        </button>
+        <button id="copyReassignPopup" class="copy-btn" type="button">
+          <strong>Reasignar · Pop-ups / ZIP / Cookies</strong>
+          <span>Reassigning task: pop-ups blocking info...</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="popupStatus" class="status-msg"></div>
+
+    <footer class="footer">
+      <span>Hecho por <strong>Jesus Faustino Hernandez Conde</strong></span>
+      <a href="https://github.com/jesusfhdzcnd-ML" target="_blank" rel="noopener noreferrer" class="author-link">github.com/jesusfhdzcnd-ML</a>
+    </footer>
+  </div>
+
+  <script src="../shared/qc-catalog.js"></script>
+  <script src="./popup.js"></script>
+</body>
+</html>

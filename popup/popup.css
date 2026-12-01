@@ -1,0 +1,217 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 356px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 12px;
+}
+
+.shell {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+
+.brand-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ecfdf5;
+}
+
+.tab-status {
+  font-size: 11px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 205px;
+}
+
+.tab-status.is-cosmo {
+  color: #6ee7b7;
+}
+
+.kbd {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.card-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #93c5fd;
+}
+
+.btn-primary {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #10b981, #0284c7);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.quick-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.tab-pill {
+  background: #0f172a;
+  color: #cbd5e1;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 5px 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab-pill:hover {
+  color: #fff;
+  border-color: #64748b;
+}
+
+.tab-pill.tab-amber:hover { border-color: #f59e0b; color: #fde68a; }
+.tab-pill.tab-rose:hover { border-color: #f43f5e; color: #fecdd3; }
+.tab-pill.tab-emerald:hover { border-color: #10b981; color: #a7f3d0; }
+.tab-pill.tab-cyan:hover { border-color: #22d3ee; color: #cffafe; }
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #cbd5e1;
+  cursor: pointer;
+  padding-top: 2px;
+}
+
+.toggle-row input {
+  accent-color: #10b981;
+}
+
+.copy-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.copy-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  border-color: #34d399;
+  background: #132033;
+}
+
+.copy-btn strong {
+  font-size: 11px;
+  color: #f8fafc;
+}
+
+.copy-btn span {
+  font-size: 10.5px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-msg {
+  min-height: 15px;
+  font-size: 11px;
+  color: #6ee7b7;
+}
+
+.status-msg.is-error {
+  color: #fca5a5;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  border-top: 1px solid #334155;
+  padding-top: 6px;
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+
+.footer strong {
+  color: #cbd5e1;
+}
+
+.author-link {
+  color: #34d399;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.author-link:hover {
+  text-decoration: underline;
+  color: #6ee7b7;
+}
