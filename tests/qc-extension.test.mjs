@@ -47,11 +47,11 @@ test('buildRejectComment is compact, supports paragraph & bullets, and ends with
     customNote: 'Verified identical model number',
   });
 
-  assert.match(paragraph, /Match type: No Match -> Exact Match/);
+  assert.match(paragraph, /Match type: No Match → Exact Match/);
   assert.match(paragraph, /still Exact Match when Out of Stock/);
   assert.match(paragraph, /Product and its attributes are matching/);
   assert.match(paragraph, /Reason code: set to "Blank"/);
-  assert.match(paragraph, /Checks: Availability \(NA -> No\), Price point \(NA -> Yes\), Seller \/ publisher \(NA -> Seller\)\./);
+  assert.match(paragraph, /Checks: Availability \(NA → No\), Price point \(NA → Yes\), Seller \/ publisher \(NA → Seller\)\./);
   assert.match(paragraph, /Verified identical model number\. Thank you\.$/);
 
   const bullets = Catalog.buildRejectComment({

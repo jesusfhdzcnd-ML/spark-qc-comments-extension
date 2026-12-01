@@ -745,7 +745,7 @@
     const detailParts = [...reasons, ...attrDiffs];
 
     if (toType && fromType && fromType !== toType) {
-      let clause = `Match type: ${fromType} -> ${toType}`;
+      let clause = `Match type: ${fromType} → ${toType}`;
       if (detailParts.length > 0) {
         clause += ` (${detailParts.join('; ')})`;
       }
@@ -792,9 +792,9 @@
       if (!toVal) continue;
       const shortLabel = field.id === 'pricePoint' ? 'Price point' : field.label;
       if (fromVal && fromVal !== toVal) {
-        checkParts.push(`${shortLabel} (${fromVal} -> ${toVal})`);
+        checkParts.push(`${shortLabel} (${fromVal} → ${toVal})`);
       } else {
-        checkParts.push(`${shortLabel} -> ${toVal}`);
+        checkParts.push(`${shortLabel} → ${toVal}`);
       }
     }
     if (checkParts.length > 0) {
