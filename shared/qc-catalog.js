@@ -142,6 +142,12 @@
       enText: 'Only the image of the competing product is necessary, which is a variant of the reference (remove extra screenshots)',
     },
     {
+      id: 'extra_ss_not_found_ns',
+      label: 'Capturas de más (Not Found / Not Sure)',
+      hint: '02/12: 1 screenshot de resultados de búsqueda es suficiente en Not Found / Not Sure; quitar capturas extra (reasignar)',
+      enText: 'Extra screenshots uploaded for Not Found/Not Sure (1 search results screenshot is enough; remove extra screenshots)',
+    },
+    {
       id: 'extra_ss_general',
       label: 'Imágenes de más / innecesarias',
       hint: 'Se adjuntaron más screenshots de los requeridos o repetidos (reasignar)',
@@ -391,6 +397,13 @@
       label: '02/12: Buscar marca + título exacto primero',
       hint: 'Buscar primero con marca exacta y título original sin traducir (keywords en español SÍ son válidas)',
       enText: 'Search should use exact brand name and original product title first (Spanish keywords are allowed; try related/brand searches only if not found)',
+    },
+    {
+      id: 'search_keyword_use_spanish',
+      group: 'search_url',
+      label: '02/12: Poner Search keyword en español (original)',
+      hint: 'Usar la keyword / título original en español del producto sin traducirlo al inglés',
+      enText: 'Search keyword: use the original Spanish product title/brand instead of an English translation',
     },
     {
       id: 'search_source_wrong',
@@ -1097,6 +1110,13 @@
           'Posibles capturas de más en Variante',
           `Se detectaron ${compCount} imágenes en Competitor. 1 SS de resultados de búsqueda es suficiente; si hay capturas extra innecesarias, reasigna para limpiarlas.`,
           { tab: 'reassign', reassignIssueId: 'extra_ss_variant' }
+        );
+      } else if (((isNoMatch && reasonLower.includes('item not available')) || isNotSure) && compCount > 1) {
+        addFinding(
+          'warn',
+          'Posibles capturas de más en Not Found / Not Sure (02/12)',
+          `Se detectaron ${compCount} imágenes en Competitor. 1 screenshot de resultados de búsqueda es suficiente para Not Found / Not Sure; si hay capturas extra, reasigna.`,
+          { tab: 'reassign', reassignIssueId: 'extra_ss_not_found_ns' }
         );
       }
     }

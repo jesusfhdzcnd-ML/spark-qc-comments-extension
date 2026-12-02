@@ -295,7 +295,7 @@ test('buildReassignComment and buildRejectComment support all 02/12/2026 updates
   const rejectUpdates = Catalog.buildRejectComment({
     matchChange: { from: 'No Match', to: 'Not Sure' },
     matchReasonIds: ['assembled_vs_product_dim', 'unselected_size', 'assorted_unconfirmed'],
-    issueIds: ['assembled_dimensions_rule', 'val_no_select_option', 'attribute_priority', 'search_query_strategy'],
+    issueIds: ['assembled_dimensions_rule', 'val_no_select_option', 'attribute_priority', 'search_query_strategy', 'search_keyword_use_spanish'],
   });
   assert.match(rejectUpdates, /Match type: No Match → Not Sure/);
   assert.match(rejectUpdates, /product dimensions.*assembled dimensions/);
@@ -304,7 +304,17 @@ test('buildReassignComment and buildRejectComment support all 02/12/2026 updates
   assert.match(rejectUpdates, /In Validation tasks, do not manually select/);
   assert.match(rejectUpdates, /Attribute priority depends on product type/);
   assert.match(rejectUpdates, /Spanish keywords are allowed/);
+  assert.match(rejectUpdates, /use the original Spanish product title\/brand instead of an English translation/);
   assert.match(rejectUpdates, /Thank you\.$/);
+
+  const excessNotFound = Catalog.buildReassignComment({
+    issueIds: ['extra_ss_not_found_ns'],
+    includeResubmitReminder: false,
+  });
+  assert.equal(
+    excessNotFound,
+    'Extra screenshots uploaded for Not Found/Not Sure (1 search results screenshot is enough; remove extra screenshots). Thank you.'
+  );
 });
 
 test('auditCosmoTask detects excess screenshots on Exact Match and Variant Available (02/12 thresholds)', () => {
@@ -359,6 +369,40 @@ test('auditCosmoTask detects excess screenshots on Exact Match and Variant Avail
   const variantFinding = variantExtraAudit.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_variant');
   assert.ok(variantFinding);
   assert.equal(variantFinding.severity, 'warn');
+
+  const notFoundExtraAudit = Catalog.auditCosmoTask({
+    matchType: 'No Match',
+    competitorUrl: 'https://www.google.com',
+    matchTypeComments: 'Item Not Available On Competitor',
+    notes: 'N/A',
+    availability: 'NA',
+    pricePoint: 'NA',
+    brandCheck: 'No',
+    sellerPublisher: 'NA',
+    reasonCodes: ['Item Not Available'],
+    refImageCount: 1,
+    compImageCount: 3,
+  });
+  const notFoundFinding = notFoundExtraAudit.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_not_found_ns');
+  assert.ok(notFoundFinding);
+  assert.equal(notFoundFinding.severity, 'warn');
+
+  const notSureExtraAudit = Catalog.auditCosmoTask({
+    matchType: 'Not Sure',
+    competitorUrl: 'https://www.google.com',
+    matchTypeComments: 'Info not sufficient on competitor page',
+    notes: 'Size',
+    availability: 'NA',
+    pricePoint: 'NA',
+    brandCheck: 'Yes',
+    sellerPublisher: 'NA',
+    reasonCodes: ['Blank'],
+    refImageCount: 1,
+    compImageCount: 2,
+  });
+  const notSureFinding = notSureExtraAudit.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_not_found_ns');
+  assert.ok(notSureFinding);
+  assert.equal(notSureFinding.severity, 'warn');
 });
 
 test('manifest.json is valid MV3 and all referenced files exist on disk', () => {
