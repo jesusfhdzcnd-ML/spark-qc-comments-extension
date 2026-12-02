@@ -27,7 +27,7 @@ test('buildReassignComment is compact, omits verbose prefixes, and ends with Tha
     customNote: 'Also verify color attribute',
   });
   assert.doesNotMatch(multi, /Reassigning task due to/i);
-  assert.match(multi, /^Screenshot is missing a visible timestamp; pop-ups\/banners \(ZIP code and cookies\) are blocking product info\./);
+  assert.match(multi, /^Screenshot is missing a visible timestamp; pop-ups\/banners \(ZIP code and cookies\) are blocking product or seller info\./);
   assert.doesNotMatch(multi, /re-check all attributes before resubmitting/i);
   assert.match(multi, /Also please review Match type\./);
   assert.match(multi, /Also verify color attribute\. Thank you\.$/);
@@ -208,16 +208,16 @@ test('auditCosmoTask catches WM 404, search URL, and missing search screenshots'
     compImageCount: 1,
   });
   assert.ok(searchUrlAudit.findings.some((f) => /Competitor URL es de búsqueda/i.test(f.title)));
-  assert.ok(searchUrlAudit.findings.some((f) => /Verificar capturas para Not Found/i.test(f.title)));
+  assert.ok(!searchUrlAudit.findings.some((f) => /Verificar capturas para Not Found/i.test(f.title)));
 });
 
-test('auditCosmoTask passes clean Exact Match (including Out of Stock + Blank)', () => {
+test('auditCosmoTask passes clean Exact Match and allows Spanish search keywords + 1 search SS (02/12 updates)', () => {
   const clean = Catalog.auditCosmoTask({
     matchType: 'Exact Match',
     competitorUrl: 'https://www.amazon.com.mx/dp/B08T68N37P',
     matchTypeComments: 'Product and its attributes are matching',
     notes: 'N/A',
-    searchKeyword: 'Wireless Mouse M185',
+    searchKeyword: 'Tenis deportivos blancos para mujer marca Nike',
     availability: 'No',
     pricePoint: 'Yes',
     brandCheck: 'Yes',
@@ -230,9 +230,27 @@ test('auditCosmoTask passes clean Exact Match (including Out of Stock + Blank)',
 
   assert.equal(clean.recommendedAction, 'approve');
   assert.equal(clean.findings.length, 0);
+
+  const notFoundOneSs = Catalog.auditCosmoTask({
+    matchType: 'No Match',
+    competitorUrl: 'https://www.google.com',
+    matchTypeComments: 'Item Not Available On Competitor',
+    notes: 'N/A',
+    searchKeyword: 'Audifonos inalambricos para correr',
+    availability: 'NA',
+    pricePoint: 'NA',
+    brandCheck: 'No',
+    sellerPublisher: 'NA',
+    reasonCodes: ['Item Not Available'],
+    refImageCount: 1,
+    compImageCount: 1,
+  });
+
+  assert.equal(notFoundOneSs.recommendedAction, 'approve');
+  assert.equal(notFoundOneSs.findings.length, 0);
 });
 
-test('buildReassignComment supports excess screenshot cases including variant example', () => {
+test('buildReassignComment and buildRejectComment support all 02/12/2026 updates', () => {
   const variant = Catalog.buildReassignComment({
     issueIds: ['extra_ss_variant'],
     includeResubmitReminder: false,
@@ -262,12 +280,53 @@ test('buildReassignComment supports excess screenshot cases including variant ex
     includeResubmitReminder: true,
   });
   assert.doesNotMatch(unexpanded, /Reassigning task due to/i);
-  assert.match(unexpanded, /^Product menus\/sections \(e\.g\., specifications, details, or dropdowns\) were not expanded before taking the screenshot\./);
+  assert.match(unexpanded, /^Open the exact product listing and expand every relevant drop-down\/menu before taking the screenshot\./);
   assert.match(unexpanded, /Thank you\.$/);
+
+  const warningsAndLens = Catalog.buildReassignComment({
+    issueIds: ['missing_warnings', 'google_lens_not_fullpage', 'missing_search_ss'],
+    includeResubmitReminder: false,
+  });
+  assert.match(warningsAndLens, /Product warnings are missing from the screenshot \(warranty details are not required\)/);
+  assert.match(warningsAndLens, /google Lens screenshot must be a full-page screenshot/i);
+  assert.match(warningsAndLens, /missing screenshot of the first search results \(1 search results screenshot is enough\)/i);
+  assert.match(warningsAndLens, /Thank you\.$/);
+
+  const rejectUpdates = Catalog.buildRejectComment({
+    matchChange: { from: 'No Match', to: 'Not Sure' },
+    matchReasonIds: ['assembled_vs_product_dim', 'unselected_size', 'assorted_unconfirmed'],
+    issueIds: ['assembled_dimensions_rule', 'val_no_select_option', 'attribute_priority', 'search_query_strategy'],
+  });
+  assert.match(rejectUpdates, /Match type: No Match → Not Sure/);
+  assert.match(rejectUpdates, /product dimensions.*assembled dimensions/);
+  assert.match(rejectUpdates, /no size is selected on the competitor page/);
+  assert.match(rejectUpdates, /assorted item\/cover design/);
+  assert.match(rejectUpdates, /In Validation tasks, do not manually select/);
+  assert.match(rejectUpdates, /Attribute priority depends on product type/);
+  assert.match(rejectUpdates, /Spanish keywords are allowed/);
+  assert.match(rejectUpdates, /Thank you\.$/);
 });
 
-test('auditCosmoTask detects excess screenshots on Exact Match and Variant Available', () => {
-  const exactExtraAudit = Catalog.auditCosmoTask({
+test('auditCosmoTask detects excess screenshots on Exact Match and Variant Available (02/12 thresholds)', () => {
+  const exactThreeSs = Catalog.auditCosmoTask({
+    matchType: 'Exact Match',
+    competitorUrl: 'https://www.amazon.com.mx/dp/B08T68N37P',
+    matchTypeComments: 'Product and its attributes are matching',
+    notes: 'N/A',
+    availability: 'Yes',
+    pricePoint: 'Yes',
+    brandCheck: 'Yes',
+    sellerPublisher: 'Seller',
+    reasonCodes: ['Blank'],
+    refImageCount: 1,
+    compImageCount: 3,
+  });
+  assert.equal(exactThreeSs.recommendedAction, 'reassign');
+  const exactError = exactThreeSs.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_exact');
+  assert.ok(exactError);
+  assert.equal(exactError.severity, 'error');
+
+  const exactTwoSs = Catalog.auditCosmoTask({
     matchType: 'Exact Match',
     competitorUrl: 'https://www.amazon.com.mx/dp/B08T68N37P',
     matchTypeComments: 'Product and its attributes are matching',
@@ -280,10 +339,9 @@ test('auditCosmoTask detects excess screenshots on Exact Match and Variant Avail
     refImageCount: 1,
     compImageCount: 2,
   });
-  assert.equal(exactExtraAudit.recommendedAction, 'reassign');
-  const exactFinding = exactExtraAudit.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_exact');
-  assert.ok(exactFinding);
-  assert.equal(exactFinding.severity, 'error');
+  const exactWarn = exactTwoSs.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_exact');
+  assert.ok(exactWarn);
+  assert.equal(exactWarn.severity, 'warn');
 
   const variantExtraAudit = Catalog.auditCosmoTask({
     matchType: 'No Match',

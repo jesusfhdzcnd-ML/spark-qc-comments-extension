@@ -95,9 +95,9 @@
     },
     {
       id: 'popups_blocking',
-      label: 'Pop-ups / banners tapando',
-      hint: 'Lineamiento #1: Eliminar ZIP, cookies, ubicación o promos antes de capturar',
-      enText: 'Pop-ups/banners are blocking product info',
+      label: 'Pop-ups tapando info / vendedor',
+      hint: '02/12: Pop-ups pequeños que NO tapen título, imagen, descripción, PDP ni info del vendedor son aceptables; si bloquean producto o vendedor → reasignar',
+      enText: 'Pop-ups/banners are blocking product or seller info',
     },
     {
       id: 'blurry_unreadable',
@@ -125,9 +125,9 @@
     },
     {
       id: 'missing_search_ss',
-      label: 'Faltan 2 SS Google + 1 SS Comp',
-      hint: '§12.7: Not Found / Not Sure requieren 2 SS de Google + 1 SS de búsqueda en competidor',
-      enText: 'Missing required 2 Google search + 1 competitor search screenshots',
+      label: 'Falta captura de resultados de búsqueda',
+      hint: '02/12: Se requiere captura de los primeros resultados de búsqueda (1 SS de resultados es suficiente; múltiples NO son requeridas)',
+      enText: 'Missing screenshot of the first search results (1 search results screenshot is enough)',
     },
     {
       id: 'extra_ss_exact',
@@ -150,8 +150,20 @@
     {
       id: 'unexpanded_menus',
       label: 'Faltó desplegar menús / especificaciones',
-      hint: 'No se desplegaron menús, acordeones, pestañas o especificaciones del producto antes de capturar (reasignar)',
-      enText: 'Product menus/sections (e.g., specifications, details, or dropdowns) were not expanded before taking the screenshot',
+      hint: '02/12: Abrir la publicación exacta y desplegar todos los menús/acordeones relevantes antes de capturar (reasignar)',
+      enText: 'Open the exact product listing and expand every relevant drop-down/menu before taking the screenshot',
+    },
+    {
+      id: 'missing_warnings',
+      label: 'Faltan advertencias del producto',
+      hint: '02/12: Incluir advertencias del producto en el screenshot (detalles de garantía NO son requeridos)',
+      enText: 'Product warnings are missing from the screenshot (warranty details are not required)',
+    },
+    {
+      id: 'google_lens_not_fullpage',
+      label: 'Google Lens sin pantalla completa',
+      hint: '02/12: Al usar Google Lens se requiere captura de página completa',
+      enText: 'Google Lens screenshot must be a full-page screenshot',
     },
   ]);
 
@@ -221,6 +233,21 @@
       id: 'page_404',
       label: 'Página 404 / redirección / búsqueda',
       enText: 'page returns 404/redirect/search results',
+    },
+    {
+      id: 'assembled_vs_product_dim',
+      label: '02/12: Product dim vs Assembled dim → Not Sure',
+      enText: 'one page lists product dimensions and the other lists only assembled dimensions',
+    },
+    {
+      id: 'unselected_size',
+      label: '02/12: Sin talla seleccionada en OC → Not Sure',
+      enText: 'no size is selected on the competitor page (Size is critical)',
+    },
+    {
+      id: 'assorted_unconfirmed',
+      label: '02/12: Surtido / portadas al azar → Not Sure',
+      enText: 'assorted item/cover design where color or design cannot be confirmed on both pages',
     },
   ]);
 
@@ -359,11 +386,11 @@
       enText: 'Competitor URL: set to Google.com for Not Found/Not Sure/Ref error',
     },
     {
-      id: 'search_keyword_not_en',
+      id: 'search_query_strategy',
       group: 'search_url',
-      label: 'Search keyword debe ir en inglés (§12.4)',
-      hint: 'El campo Search keyword siempre debe estar en inglés',
-      enText: 'Search keyword: must be in English (§12.4)',
+      label: '02/12: Buscar marca + título exacto primero',
+      hint: 'Buscar primero con marca exacta y título original sin traducir (keywords en español SÍ son válidas)',
+      enText: 'Search should use exact brand name and original product title first (Spanish keywords are allowed; try related/brand searches only if not found)',
     },
     {
       id: 'search_source_wrong',
@@ -382,11 +409,32 @@
 
     // policy
     {
-      id: 'ignored_assembled',
+      id: 'ignored_non_comparable',
       group: 'policy',
-      label: '§4.6: Ignorar ensamblado/precio/reseñas',
-      hint: 'No comparar precio, dimensiones/peso ensamblado, reseñas, 1P/3P ni # de imágenes',
-      enText: 'Ignored price, assembled dimensions/weight, reviews, 1P/3P, and image count (§4.6)',
+      label: '§4.6: Ignorar precio/reseñas/1P-3P/# imágenes',
+      hint: 'No comparar precio, reseñas, 1P/3P ni # de imágenes (dimensiones ensambladas siguen regla 02/12)',
+      enText: 'Ignored price, reviews, seller type (1P/3P), and image count/angle (§4.6)',
+    },
+    {
+      id: 'assembled_dimensions_rule',
+      group: 'policy',
+      label: '02/12: Dimensiones (Product vs Assembled)',
+      hint: '1 lado product dim + otro assembled dim → Not Sure; ambos assembled → comparar',
+      enText: 'Dimensions rule: product vs assembled-only dimensions is Not Sure; if both pages show assembled dimensions, compare them',
+    },
+    {
+      id: 'val_no_select_option',
+      group: 'policy',
+      label: '02/12: Val: no seleccionar talla/cantidad',
+      hint: 'Validation: no elegir talla/cantidad si no viene seleccionada; CV: permitido (la captura es prueba)',
+      enText: 'In Validation tasks, do not manually select unselected size/quantity on the competitor page (allowed in CV tasks; screenshot is proof)',
+    },
+    {
+      id: 'attribute_priority',
+      group: 'policy',
+      label: '02/12: Prioridad atributo según producto',
+      hint: 'Playeras priorizan imagen (diseño); la mayoría priorizan título y descripción',
+      enText: 'Attribute priority depends on product type (e.g., T-shirts rely on images for design; most other products rely on title and description)',
     },
     {
       id: 'mandatory_cat_attrs',
@@ -432,12 +480,12 @@
   ]);
 
   const APPROVE_CHECKLIST = Object.freeze([
-    'Screenshots en inglés, legibles, con timestamp visible y sin pop-ups/banners (ZIP, cookies, promos).',
+    'Screenshots en inglés, legibles, con timestamp visible, menús desplegados, advertencias visibles (garantía no requerida) y sin pop-ups que tapen título/imagen/descripción/PDP o vendedor (pop-ups pequeños fuera de esa info son aceptables).',
     'Match Type correcto (Exact Match incluye agotados; 404/redirecciones marcados como Page Problem).',
     'Puntos 5–7 exactos: Exact Match ("Product and its attributes are matching" / N/A), Comp 404 ("Competitor 404 error" / Comp 404), WM 404 ("Walmart 404 error" / WM 404) sin texto extra.',
     'Incorrect / No Match sigue Sección 3 V3 ("WM: ... , OC: ...") y Note usa keyword oficial con "|".',
     'Reason code tags: Blank para Exact Match (incluso Out of Stock); Item Not Available solo si no existe el producto exacto; Variant Available si hay variante.',
-    'Competitor Listing Checks (Availability, Price point, Brand check, Seller/publisher) y URL directa MX correctos.',
+    'Checks, URL directa MX, regla de talla/surtido/dimensiones (02/12) correctos; la captura es prueba de la selección y las keywords en español NO son error.',
   ]);
 
   const APPROVE_TEMPLATES = Object.freeze([
@@ -513,7 +561,7 @@
       fixedNote: 'N/A',
       supportsAttributes: false,
       defaultAttributes: [],
-      newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · Reason code: Item Not Available · SS: 2 Google + 1 Comp',
+      newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · Reason code: Item Not Available · 1 SS de resultados de búsqueda es suficiente (02/12)',
     },
     {
       id: 'fix_diff_variant',
@@ -530,12 +578,12 @@
       id: 'fix_ns_comp',
       category: 'Not Sure · §3',
       label: 'Info insuficiente en Competidor',
-      hint: 'Faltan atributos clave o descripción en página competidora · 2 SS Google + 1 SS Comp',
+      hint: 'Faltan atributos clave o descripción en página competidora · 1 SS de resultados de búsqueda es suficiente (02/12)',
       baseText: 'Info not sufficient on competitor page',
       exactWordingOnly: false,
       supportsAttributes: true,
       defaultAttributes: [{ attr: 'Size', wm: '', oc: '' }],
-      newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · SS: 2 Google + 1 Comp',
+      newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · 1 SS de resultados es suficiente (02/12)',
     },
     {
       id: 'fix_ns_ref',
@@ -577,7 +625,7 @@
   const QC_QUICK_GUIDE_SECTIONS = Object.freeze([
     {
       title: '1. Errores en Screenshots → Reasignar automáticamente',
-      text: 'Si el screenshot está en español (Tabla #1), le falta el timestamp (Tabla #2–#3), tiene pop-ups/banners (ZIP, cookies, ubicación, promos), está borroso, falta info clave, hay menús o especificaciones sin desplegar, o hay capturas de más o innecesarias: NO revises rúbricas ni formato; reasigna para que corrijan los screenshots. Al recibir reasignación, el anotador debe revisar TODOS los atributos y observaciones.',
+      text: 'Si el screenshot está en español (Tabla #1), le falta el timestamp (Tabla #2–#3), tiene pop-ups que tapen título/imagen/descripción/PDP o vendedor (pop-ups pequeños fuera de esa info son aceptables), faltan advertencias del producto (garantía no requerida), menús/desplegables sin abrir, Google Lens sin página completa o capturas de más: reasigna sin revisar rúbricas. Al recibir reasignación, el anotador debe revisar TODOS los atributos y observaciones.',
     },
     {
       title: '2. Errores en Rúbricas o Comentarios → Corregir y Rechazar',
@@ -596,8 +644,12 @@
       text: '• Exact Match disponible → Reason code: Blank, Availability: Yes.\n• Exact Match Out of Stock → sigue siendo Exact Match, Reason code: Blank, Availability: No.\n• Producto exacto NO encontrado → Reason code: Item Not Available, Availability: NA, Price point: NA, Seller/publisher: NA.\n• Variante similar disponible → Reason code: Variant Available, Price point: NA (no validar precio de variante).\n• Brand check: NA solo si hay Reference Page Problem.',
     },
     {
-      title: '6. Reglas clave del PDF (Alcance MX, Tolerancias, Condición, §12.7)',
-      text: '• Competidores MX permitidos únicamente (US/CA/CN fuera de alcance).\n• URL directa al producto (no URL de búsqueda).\n• Ignorar precio, dimensiones/peso ensamblados, reseñas, 1P/3P y # de imágenes (§4.6).\n• Not Found / Not Sure: 2 SS de Google + 1 SS de búsqueda en competidor (§12.7).',
+      title: '6. Reglas clave del PDF (Alcance MX, Ignorados, Capturas)',
+      text: '• Competidores MX permitidos únicamente (US/CA/CN fuera de alcance).\n• URL directa al producto (no URL de búsqueda).\n• Ignorar precio, reseñas, 1P/3P y # de imágenes (§4.6).\n• 1 screenshot de los primeros resultados de búsqueda es suficiente; múltiples NO son requeridas (02/12).',
+    },
+    {
+      title: '7. Updates 02/12/2026 (Búsqueda · Dimensiones · Surtidos/Ropa · Prioridad)',
+      text: '• Búsqueda: buscar primero con marca exacta y título original (SIN traducir). Los QCs NO deben marcar keywords en español como error.\n• Dimensiones: 1 lado product dim + otro assembled dim → Not Sure; ambos assembled → comparar y decidir con los demás atributos.\n• Surtidos/Cuadernos/Ropa: surtido al azar sin confirmar color o portadas variadas → Not Sure; cuaderno liso mismo # páginas y color → Exact Match.\n• Talla: crítica — sin talla seleccionada en OC → Not Sure. Validation: no seleccionar talla/cantidad; CV: sí permitido. El screenshot es prueba de lo seleccionado.\n• Prioridad de atributos: depende del producto (playeras → imagen por el diseño; la mayoría → título y descripción).',
     },
   ]);
 
@@ -667,7 +719,7 @@
           .filter(Boolean)
           .map((p) => p.enText);
         if (popups.length > 0) {
-          issuePhrases.push(`Pop-ups/banners (${joinEnglishList(popups)}) are blocking product info`);
+          issuePhrases.push(`Pop-ups/banners (${joinEnglishList(popups)}) are blocking product or seller info`);
           continue;
         }
       }
@@ -680,7 +732,7 @@
         .filter(Boolean)
         .map((p) => p.enText);
       if (popups.length > 0) {
-        issuePhrases.push(`Pop-ups/banners (${joinEnglishList(popups)}) are blocking product info`);
+        issuePhrases.push(`Pop-ups/banners (${joinEnglishList(popups)}) are blocking product or seller info`);
       }
     }
 
@@ -694,7 +746,7 @@
 
     if (includeResubmitReminder && (issuePhrases.length > 0 || extraRecIds.length > 0 || customNote)) {
       sentences.push(
-        'Please upload only the required clear English screenshot(s) without pop-ups, with the timestamp visible, and re-check all attributes before resubmitting.'
+        'Please upload only the required clear English screenshot(s) without pop-ups blocking product or seller info, with the timestamp visible, and re-check all attributes before resubmitting.'
       );
     }
 
@@ -974,18 +1026,6 @@
     return { valid: true, reason: 'ok', isGoogle: false, isSearchUrl: false, host, full };
   }
 
-  function hasNonAsciiSpanishKeyword(str) {
-    const s = normalizeLower(str);
-    if (!s) return false;
-    if (/[áéíóúñü¿¡]/i.test(s)) return true;
-    const spanishWords = ['para', 'mujer', 'hombre', 'color', 'talla', 'tenis', 'zapatos', 'paquete', 'marca', 'piezas', 'blanco', 'negro'];
-    let hits = 0;
-    for (const w of spanishWords) {
-      if (new RegExp(`\\b${w}\\b`, 'i').test(s)) hits++;
-    }
-    return hits >= 2;
-  }
-
   function auditCosmoTask(snapshot) {
     const snap = snapshot || {};
     const findings = [];
@@ -997,7 +1037,6 @@
     const note = normalizeText(snap.notes);
     const noteLower = note.toLowerCase();
     const url = normalizeText(snap.competitorUrl);
-    const searchKeyword = normalizeText(snap.searchKeyword);
     const availability = normalizeText(snap.availability);
     const pricePoint = normalizeText(snap.pricePoint);
     const brandCheck = normalizeText(snap.brandCheck);
@@ -1035,29 +1074,29 @@
         addFinding(
           'error',
           'Falta captura de Competidor',
-          'No se detectaron imágenes en Competitor listing images (§12.7).',
+          'No se detectaron imágenes en Competitor listing images.',
           { tab: 'reassign', reassignIssueId: 'missing_comp_ss' }
         );
-      } else if (isExact && compCount > 1) {
+      } else if (isExact && compCount > 2) {
         addFinding(
           'error',
-          'Capturas de más en Exact Match (§12.7)',
-          `Se detectaron ${compCount} imágenes en Competitor. Exact Match solo requiere 1 screenshot del producto competidor.`,
+          'Capturas de más en Exact Match (02/12)',
+          `Se detectaron ${compCount} imágenes en Competitor. Para Exact Match solo se requiere la captura del producto (y como máximo 1 de primeros resultados si aplica).`,
           { tab: 'reassign', reassignIssueId: 'extra_ss_exact' }
         );
-      } else if (isNoMatch && reasonLower.includes('variant available') && compCount > 1) {
+      } else if (isExact && compCount === 2) {
+        addFinding(
+          'warn',
+          'Verificar capturas en Exact Match (02/12)',
+          'Se detectaron 2 imágenes en Competitor. Verifica si una corresponde a los primeros resultados de búsqueda (permitido: 1 SS de resultados + 1 SS del producto); si son del mismo producto o sobran, reasigna.',
+          { tab: 'reassign', reassignIssueId: 'extra_ss_exact' }
+        );
+      } else if (isNoMatch && reasonLower.includes('variant available') && compCount > 2) {
         addFinding(
           'warn',
           'Posibles capturas de más en Variante',
-          `Se detectaron ${compCount} imágenes en Competitor. Si solo se necesita la imagen del producto variante (sin capturas extra de búsqueda), reasigna para limpiarlas.`,
+          `Se detectaron ${compCount} imágenes en Competitor. 1 SS de resultados de búsqueda es suficiente; si hay capturas extra innecesarias, reasigna para limpiarlas.`,
           { tab: 'reassign', reassignIssueId: 'extra_ss_variant' }
-        );
-      } else if ((isNoMatch || isNotSure) && reasonLower.includes('item not available') && compCount < 3) {
-        addFinding(
-          'warn',
-          'Verificar capturas para Not Found / Not Sure',
-          `Se detectaron ${compCount} imagen(es) en Competitor. §12.7 pide 2 SS de Google Search + 1 SS de búsqueda en competidor para Item Not Available / Not Sure.`,
-          { tab: 'reassign', reassignIssueId: 'missing_search_ss' }
         );
       }
     }
@@ -1320,16 +1359,6 @@
       }
     }
 
-    // 6. Search keyword language (§12.4)
-    if (searchKeyword && hasNonAsciiSpanishKeyword(searchKeyword)) {
-      addFinding(
-        'warn',
-        '§12.4: Search keyword parece estar en español',
-        `El campo Search keyword debe escribirse en inglés (detectado: "${searchKeyword.slice(0, 60)}").`,
-        { tab: 'reject', rejectIssueId: 'search_keyword_not_en' }
-      );
-    }
-
     // Determine summary & recommendation
     const hasMissingSsError = findings.some((f) => f.fixAction && f.fixAction.tab === 'reassign' && f.severity === 'error');
     const hasRejectError = findings.some((f) => f.fixAction && f.fixAction.tab === 'reject' && f.severity === 'error');
@@ -1342,7 +1371,7 @@
       recommendedAction = 'reject';
     }
 
-    let summary = 'Sin errores automáticos detectados. Verifica manualmente los screenshots (idioma inglés, timestamp visible, sin pop-ups) y atributos antes de aprobar.';
+    let summary = 'Sin errores automáticos detectados. Verifica manualmente los screenshots (idioma inglés, timestamp visible, menús desplegados, advertencias y sin pop-ups que tapen producto/vendedor) y atributos antes de aprobar.';
     if (recommendedAction === 'reassign') {
       summary = 'Problema detectado en la cantidad de capturas: revisa screenshots y reasigna si aplica.';
     } else if (findings.length > 0) {

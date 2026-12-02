@@ -1242,7 +1242,7 @@
         <!-- TAB 1: REASIGNAR (SCREENSHOTS) -->
         <div id="sqc-pane-reassign" style="display:flex;flex-direction:column;gap:8px;">
           <div class="policy-banner banner-amber">
-            <strong>Lineamiento #1 (Reasignación):</strong> Ante errores en screenshots (español, sin timestamp, pop-ups/banners, ilegibles), reasigna directamente sin revisar rúbricas ni formato.
+            <strong>Lineamiento #1 + Update 02/12 (Reasignación):</strong> Ante errores en screenshots (español, sin timestamp, pop-ups que tapen producto o vendedor, menús sin desplegar, advertencias faltantes o capturas de más), reasigna sin revisar rúbricas. <em>Nota: pop-ups pequeños que no cubran título/imagen/descripción/PDP ni vendedor son aceptables.</em>
           </div>
           <div class="section-box">
             <div class="section-title">Errores en Screenshots</div>
@@ -1255,7 +1255,7 @@
           <div class="section-box">
             <label class="chk">
               <input type="checkbox" id="sqc-reassign-resubmit" checked>
-              <span>Incluir recordatorio: quitar pop-ups, timestamp visible y re-revisar TODOS los atributos</span>
+              <span>Incluir recordatorio: quitar pop-ups bloqueantes, timestamp visible y re-revisar TODOS los atributos</span>
             </label>
             <div class="section-title" style="margin-top:2px;">Recomendaciones adicionales de QC (opcional · Lineamiento #2)</div>
             <div class="chip-grid" id="sqc-reassign-extra"></div>
@@ -1415,7 +1415,7 @@
         <div class="status-bar" id="sqc-status"></div>
 
         <details class="guide-details">
-          <summary class="guide-summary">Guía rápida QC (Reasignar vs Rechazar · Puntos 5–7 · Blank vs Item Not Available)</summary>
+          <summary class="guide-summary">Guía rápida QC (Updates 02/12 · Puntos 5–7 · Blank vs Item Not Available)</summary>
           <div class="guide-list" id="sqc-guide-list"></div>
         </details>
 

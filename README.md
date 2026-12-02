@@ -6,8 +6,8 @@ Extensión Manifest V3 (Chrome y Edge) diseñada para evaluadores **QC** de **Pr
 
 ## Qué incluye
 
-1. **Reasignar (SS)** — Para errores en screenshots (en español, sin timestamp visible, pop-ups/banners de ZIP/cookies/ubicación/promos, borrosos o capturas faltantes). Genera comentarios estandarizados de reasignación recordando quitar pop-ups y volver a revisar todos los atributos, más recomendaciones opcionales.
-2. **Rechazar** — Para errores en rúbricas, formato de comentarios (Puntos 5–7 y Sección 3 V3), Notes (`N/A`, `Comp 404`, `WM 404`, keywords con `|`), Reason Code (`Blank` vs `Item Not Available` vs `Variant Available`), Competitor Listing Checks (`Availability`, `Price point`, `Brand check`, `Seller / publisher`), URL y políticas del PDF. Soporta formato en párrafo o viñetas y pegado directo en `QC comments`.
+1. **Reasignar (SS)** — Para errores en screenshots (en español, sin timestamp visible, pop-ups bloqueando producto o vendedor, menús sin desplegar, advertencias del producto faltantes, Google Lens sin página completa, borrosos o capturas faltantes/de más). Recuerda que pop-ups pequeños fuera de título/imagen/descripción/PDP/vendedor son aceptables y 1 SS de resultados de búsqueda es suficiente.
+2. **Rechazar** — Para errores en rúbricas, formato de comentarios (Puntos 5–7 y Sección 3 V3), Notes (`N/A`, `Comp 404`, `WM 404`, keywords con `|`), Reason Code (`Blank` vs `Item Not Available` vs `Variant Available`), Competitor Listing Checks (`Availability`, `Price point`, `Brand check`, `Seller / publisher`), URL directa, estrategia de búsqueda (marca + título original; keywords en español válidas), dimensiones (`Product` vs `Assembled`), surtidos/tallas y prioridad de atributos. Soporta formato en párrafo o viñetas y pegado directo en `QC comments`.
 3. **Aprobar** — Checklist de 6 puntos antes de aprobar y plantillas rápidas en inglés.
 4. **Corregir Campos** — Generador estricto para editar directamente `Match type comments`, `Notes` y `Explanation / supporting comments` en `Annotated answers`:
    - **Punto 5 (Exact Match):** `"Product and its attributes are matching"` / `N/A` (sin texto extra).
