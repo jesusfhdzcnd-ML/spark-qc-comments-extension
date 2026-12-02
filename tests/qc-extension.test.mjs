@@ -352,6 +352,7 @@ test('auditCosmoTask detects excess screenshots on Exact Match and Variant Avail
   const exactWarn = exactTwoSs.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_exact');
   assert.ok(exactWarn);
   assert.equal(exactWarn.severity, 'warn');
+  assert.equal(exactTwoSs.recommendedAction, 'reassign');
 
   const variantExtraAudit = Catalog.auditCosmoTask({
     matchType: 'No Match',
@@ -369,6 +370,7 @@ test('auditCosmoTask detects excess screenshots on Exact Match and Variant Avail
   const variantFinding = variantExtraAudit.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_variant');
   assert.ok(variantFinding);
   assert.equal(variantFinding.severity, 'warn');
+  assert.equal(variantExtraAudit.recommendedAction, 'reassign');
 
   const notFoundExtraAudit = Catalog.auditCosmoTask({
     matchType: 'No Match',
@@ -383,9 +385,10 @@ test('auditCosmoTask detects excess screenshots on Exact Match and Variant Avail
     refImageCount: 1,
     compImageCount: 3,
   });
+  assert.equal(notFoundExtraAudit.recommendedAction, 'reassign');
   const notFoundFinding = notFoundExtraAudit.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_not_found_ns');
   assert.ok(notFoundFinding);
-  assert.equal(notFoundFinding.severity, 'warn');
+  assert.equal(notFoundFinding.severity, 'error');
 
   const notSureTwoOk = Catalog.auditCosmoTask({
     matchType: 'Not Sure',
@@ -416,9 +419,10 @@ test('auditCosmoTask detects excess screenshots on Exact Match and Variant Avail
     refImageCount: 1,
     compImageCount: 3,
   });
+  assert.equal(notSureExtraAudit.recommendedAction, 'reassign');
   const notSureFinding = notSureExtraAudit.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_not_found_ns');
   assert.ok(notSureFinding);
-  assert.equal(notSureFinding.severity, 'warn');
+  assert.equal(notSureFinding.severity, 'error');
 });
 
 test('manifest.json is valid MV3 and all referenced files exist on disk', () => {

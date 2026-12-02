@@ -689,6 +689,16 @@
     if (audit.findings.length > 0 && audit.recommendedAction === 'reject') {
       state.activeTab = 'reject';
     } else if (audit.findings.length > 0 && audit.recommendedAction === 'reassign') {
+      const detectedReassignIds = [
+        ...new Set(
+          audit.findings
+            .map((f) => f.fixAction && f.fixAction.tab === 'reassign' ? f.fixAction.reassignIssueId : null)
+            .filter(Boolean)
+        ),
+      ];
+      if (detectedReassignIds.length > 0) {
+        state.reassignIssues = detectedReassignIds;
+      }
       state.activeTab = 'reassign';
     }
 

@@ -1113,9 +1113,9 @@
         );
       } else if (((isNoMatch && reasonLower.includes('item not available')) || isNotSure) && compCount > 2) {
         addFinding(
-          'warn',
-          'Posibles capturas de más en Not Found / Not Sure (02/12)',
-          `Se detectaron ${compCount} imágenes en Competitor. Para Not Found / Not Sure solo se requiere 1 screenshot de Google y 1 de OC; si hay capturas extra, reasigna.`,
+          'error',
+          'Capturas de más en Not Found / Not Sure (1 Google + 1 OC)',
+          `Se detectaron ${compCount} imágenes en Competitor. Para Not Found / Not Sure solo se requiere 1 screenshot de Google y 1 de OC; reasigna para limpiar capturas extra.`,
           { tab: 'reassign', reassignIssueId: 'extra_ss_not_found_ns' }
         );
       }
@@ -1380,15 +1380,18 @@
     }
 
     // Determine summary & recommendation
-    const hasMissingSsError = findings.some((f) => f.fixAction && f.fixAction.tab === 'reassign' && f.severity === 'error');
+    const hasReassignError = findings.some((f) => f.fixAction && f.fixAction.tab === 'reassign' && f.severity === 'error');
+    const hasReassignWarn = findings.some((f) => f.fixAction && f.fixAction.tab === 'reassign' && f.severity === 'warn');
     const hasRejectError = findings.some((f) => f.fixAction && f.fixAction.tab === 'reject' && f.severity === 'error');
-    const hasWarn = findings.some((f) => f.severity === 'warn');
+    const hasRejectWarn = findings.some((f) => f.fixAction && f.fixAction.tab === 'reject' && f.severity === 'warn');
 
     let recommendedAction = 'approve';
-    if (hasMissingSsError) {
+    if (hasReassignError) {
       recommendedAction = 'reassign';
-    } else if (hasRejectError || hasWarn) {
+    } else if (hasRejectError || hasRejectWarn) {
       recommendedAction = 'reject';
+    } else if (hasReassignWarn) {
+      recommendedAction = 'reassign';
     }
 
     let summary = 'Sin errores automáticos detectados. Verifica manualmente los screenshots (idioma inglés, timestamp visible, menús desplegados, advertencias y sin pop-ups que tapen producto/vendedor) y atributos antes de aprobar.';
