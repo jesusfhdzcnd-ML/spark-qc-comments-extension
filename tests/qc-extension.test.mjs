@@ -289,7 +289,7 @@ test('buildReassignComment and buildRejectComment support all 02/12/2026 updates
   });
   assert.match(warningsAndLens, /Product warnings are missing from the screenshot \(warranty details are not required\)/);
   assert.match(warningsAndLens, /google Lens screenshot must be a full-page screenshot/i);
-  assert.match(warningsAndLens, /missing screenshot of the first search results \(1 search results screenshot is enough\)/i);
+  assert.match(warningsAndLens, /missing required search screenshot \(1 Google screenshot and 1 OC screenshot are needed\)/i);
   assert.match(warningsAndLens, /Thank you\.$/);
 
   const rejectUpdates = Catalog.buildRejectComment({
@@ -313,7 +313,7 @@ test('buildReassignComment and buildRejectComment support all 02/12/2026 updates
   });
   assert.equal(
     excessNotFound,
-    'Extra screenshots uploaded for Not Found/Not Sure (1 search results screenshot is enough; remove extra screenshots). Thank you.'
+    'Extra screenshots uploaded for Not Found/Not Sure (only 1 Google screenshot and 1 OC screenshot are needed; remove extra screenshots). Thank you.'
   );
 });
 
@@ -387,7 +387,7 @@ test('auditCosmoTask detects excess screenshots on Exact Match and Variant Avail
   assert.ok(notFoundFinding);
   assert.equal(notFoundFinding.severity, 'warn');
 
-  const notSureExtraAudit = Catalog.auditCosmoTask({
+  const notSureTwoOk = Catalog.auditCosmoTask({
     matchType: 'Not Sure',
     competitorUrl: 'https://www.google.com',
     matchTypeComments: 'Info not sufficient on competitor page',
@@ -399,6 +399,22 @@ test('auditCosmoTask detects excess screenshots on Exact Match and Variant Avail
     reasonCodes: ['Blank'],
     refImageCount: 1,
     compImageCount: 2,
+  });
+  assert.equal(notSureTwoOk.recommendedAction, 'approve');
+  assert.equal(notSureTwoOk.findings.length, 0);
+
+  const notSureExtraAudit = Catalog.auditCosmoTask({
+    matchType: 'Not Sure',
+    competitorUrl: 'https://www.google.com',
+    matchTypeComments: 'Info not sufficient on competitor page',
+    notes: 'Size',
+    availability: 'NA',
+    pricePoint: 'NA',
+    brandCheck: 'Yes',
+    sellerPublisher: 'NA',
+    reasonCodes: ['Blank'],
+    refImageCount: 1,
+    compImageCount: 3,
   });
   const notSureFinding = notSureExtraAudit.findings.find((f) => f.fixAction?.reassignIssueId === 'extra_ss_not_found_ns');
   assert.ok(notSureFinding);

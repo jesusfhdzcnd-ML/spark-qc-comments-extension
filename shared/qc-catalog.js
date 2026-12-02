@@ -125,9 +125,9 @@
     },
     {
       id: 'missing_search_ss',
-      label: 'Falta captura de resultados de búsqueda',
-      hint: '02/12: Se requiere captura de los primeros resultados de búsqueda (1 SS de resultados es suficiente; múltiples NO son requeridas)',
-      enText: 'Missing screenshot of the first search results (1 search results screenshot is enough)',
+      label: 'Falta captura de búsqueda (1 Google + 1 OC)',
+      hint: '02/12: En Not Found / Not Sure se requiere 1 screenshot de Google y 1 de OC (múltiples de búsqueda NO son requeridas)',
+      enText: 'Missing required search screenshot (1 Google screenshot and 1 OC screenshot are needed)',
     },
     {
       id: 'extra_ss_exact',
@@ -143,9 +143,9 @@
     },
     {
       id: 'extra_ss_not_found_ns',
-      label: 'Capturas de más (Not Found / Not Sure)',
-      hint: '02/12: 1 screenshot de resultados de búsqueda es suficiente en Not Found / Not Sure; quitar capturas extra (reasignar)',
-      enText: 'Extra screenshots uploaded for Not Found/Not Sure (1 search results screenshot is enough; remove extra screenshots)',
+      label: 'Capturas de más (Not Found / Not Sure: 1 Google + 1 OC)',
+      hint: '02/12: En Not Found / Not Sure solo se requiere 1 screenshot de Google y 1 de OC; quitar capturas extra (reasignar)',
+      enText: 'Extra screenshots uploaded for Not Found/Not Sure (only 1 Google screenshot and 1 OC screenshot are needed; remove extra screenshots)',
     },
     {
       id: 'extra_ss_general',
@@ -574,7 +574,7 @@
       fixedNote: 'N/A',
       supportsAttributes: false,
       defaultAttributes: [],
-      newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · Reason code: Item Not Available · 1 SS de resultados de búsqueda es suficiente (02/12)',
+      newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · Reason code: Item Not Available · 1 SS de Google + 1 SS de OC (02/12)',
     },
     {
       id: 'fix_diff_variant',
@@ -591,12 +591,12 @@
       id: 'fix_ns_comp',
       category: 'Not Sure · §3',
       label: 'Info insuficiente en Competidor',
-      hint: 'Faltan atributos clave o descripción en página competidora · 1 SS de resultados de búsqueda es suficiente (02/12)',
+      hint: 'Faltan atributos clave o descripción en página competidora · 1 SS de Google + 1 SS de OC (02/12)',
       baseText: 'Info not sufficient on competitor page',
       exactWordingOnly: false,
       supportsAttributes: true,
       defaultAttributes: [{ attr: 'Size', wm: '', oc: '' }],
-      newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · 1 SS de resultados es suficiente (02/12)',
+      newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · 1 SS de Google + 1 SS de OC (02/12)',
     },
     {
       id: 'fix_ns_ref',
@@ -658,7 +658,7 @@
     },
     {
       title: '6. Reglas clave del PDF (Alcance MX, Ignorados, Capturas)',
-      text: '• Competidores MX permitidos únicamente (US/CA/CN fuera de alcance).\n• URL directa al producto (no URL de búsqueda).\n• Ignorar precio, reseñas, 1P/3P y # de imágenes (§4.6).\n• 1 screenshot de los primeros resultados de búsqueda es suficiente; múltiples NO son requeridas (02/12).',
+      text: '• Competidores MX permitidos únicamente (US/CA/CN fuera de alcance).\n• URL directa al producto (no URL de búsqueda).\n• Ignorar precio, reseñas, 1P/3P y # de imágenes (§4.6).\n• Not Found / Not Sure: 1 screenshot de Google y 1 de OC son suficientes; múltiples de búsqueda NO son requeridas (02/12).',
     },
     {
       title: '7. Updates 02/12/2026 (Búsqueda · Dimensiones · Surtidos/Ropa · Prioridad)',
@@ -1111,11 +1111,11 @@
           `Se detectaron ${compCount} imágenes en Competitor. 1 SS de resultados de búsqueda es suficiente; si hay capturas extra innecesarias, reasigna para limpiarlas.`,
           { tab: 'reassign', reassignIssueId: 'extra_ss_variant' }
         );
-      } else if (((isNoMatch && reasonLower.includes('item not available')) || isNotSure) && compCount > 1) {
+      } else if (((isNoMatch && reasonLower.includes('item not available')) || isNotSure) && compCount > 2) {
         addFinding(
           'warn',
           'Posibles capturas de más en Not Found / Not Sure (02/12)',
-          `Se detectaron ${compCount} imágenes en Competitor. 1 screenshot de resultados de búsqueda es suficiente para Not Found / Not Sure; si hay capturas extra, reasigna.`,
+          `Se detectaron ${compCount} imágenes en Competitor. Para Not Found / Not Sure solo se requiere 1 screenshot de Google y 1 de OC; si hay capturas extra, reasigna.`,
           { tab: 'reassign', reassignIssueId: 'extra_ss_not_found_ns' }
         );
       }
