@@ -291,8 +291,8 @@
       id: 'not_found_format',
       group: 'comments',
       label: '§3: Formato Not Found estándar',
-      hint: '"Item Not Available On Competitor" o "Different [Attr] Available On Competitor"',
-      enText: 'Match type comments: use standard Not Found format (e.g., "Item Not Available On Competitor")',
+      hint: '"Item Not Available On Competitor", "Different Model/Size/Color & Count Available On Competitor"',
+      enText: 'Match type comments: use standard Not Found format ("Item Not Available On Competitor" or "Different Model/Size/Color & Count Available On Competitor")',
     },
     {
       id: 'not_sure_format',
@@ -575,6 +575,55 @@
       supportsAttributes: false,
       defaultAttributes: [],
       newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · Reason code: Item Not Available · 1 SS de Google + 1 SS de OC (02/12)',
+    },
+    {
+      id: 'fix_nf_diff_model',
+      category: 'Not Found · §3',
+      label: 'Different Model Available On Competitor',
+      hint: 'Solo otro modelo en OC · Note: N/A · Reason Code: Item Not Available',
+      baseText: 'Different Model Available On Competitor',
+      exactWordingOnly: false,
+      fixedNote: 'N/A',
+      supportsAttributes: true,
+      defaultAttributes: [],
+      newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · Reason code: Item Not Available · 1 SS Google + 1 SS OC',
+    },
+    {
+      id: 'fix_nf_diff_size',
+      category: 'Not Found · §3',
+      label: 'Different Size Available On Competitor',
+      hint: 'Solo otra talla/tamaño en OC · Note: N/A · Reason Code: Variant Available',
+      baseText: 'Different Size Available On Competitor',
+      exactWordingOnly: false,
+      fixedNote: 'N/A',
+      supportsAttributes: true,
+      defaultAttributes: [],
+      newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · Reason code: Variant Available',
+    },
+    {
+      id: 'fix_nf_diff_color_count',
+      category: 'Not Found · §3',
+      label: 'Different Color & Count Available On Competitor',
+      hint: 'Solo otro color y count en OC · Note: N/A · Reason Code: Variant Available',
+      baseText: 'Different Color & Count Available On Competitor',
+      exactWordingOnly: false,
+      fixedNote: 'N/A',
+      supportsAttributes: true,
+      defaultAttributes: [],
+      newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · Reason code: Variant Available',
+    },
+    {
+      id: 'fix_nf_diff_custom',
+      category: 'Not Found · §3',
+      label: 'Different [Atributo(s)] Available On Competitor',
+      hint: 'Constructor dinámico Not Found (ej. Color, Pack, Color & Pack) · Note: N/A',
+      baseText: 'Different Attribute Available On Competitor',
+      notFoundDiffTemplate: true,
+      exactWordingOnly: false,
+      fixedNote: 'N/A',
+      supportsAttributes: true,
+      defaultAttributes: [{ attr: 'Color', wm: '', oc: '' }],
+      newCvGuide: 'Availability: NA · Price point: NA · Brand check: Yes/No · Seller/publisher: NA · Reason code: Variant Available o Item Not Available',
     },
     {
       id: 'fix_diff_variant',
@@ -924,7 +973,23 @@
     }
 
     // Build Comment
-    let comment = tpl.baseText;
+    let resolvedBase = tpl.baseText;
+    if (tpl.notFoundDiffTemplate) {
+      const seenAttr = new Set();
+      const attrNames = [];
+      for (const r of rows) {
+        if (!r.attr) continue;
+        const key = r.attr.toLowerCase();
+        if (seenAttr.has(key)) continue;
+        seenAttr.add(key);
+        attrNames.push(r.attr);
+      }
+      if (attrNames.length > 0) {
+        resolvedBase = `Different ${attrNames.join(' & ')} Available On Competitor`;
+      }
+    }
+
+    let comment = resolvedBase;
     if (!tpl.exactWordingOnly) {
       const comparableRows = rows.filter((r) => r.wm || r.oc);
       if (comparableRows.length > 0) {
@@ -934,16 +999,16 @@
         if (outOfStockOc) ocPairs.push('Out of stock');
 
         if (style === 'multi') {
-          const baseWithPeriod = ensurePeriod(tpl.baseText);
+          const baseWithPeriod = ensurePeriod(resolvedBase);
           comment = `WM: ${wmPairs.join(', ')}.\nOC: ${ocPairs.join(', ')}.\n${baseWithPeriod}`;
         } else {
-          comment = `${tpl.baseText} (WM: ${wmPairs.join(' | ')}, OC: ${ocPairs.join(' | ')})`;
+          comment = `${resolvedBase} (WM: ${wmPairs.join(' | ')}, OC: ${ocPairs.join(' | ')})`;
         }
       } else if (outOfStockWm || outOfStockOc) {
         const oosSides = [];
         if (outOfStockWm) oosSides.push('WM: Out of stock');
         if (outOfStockOc) oosSides.push('OC: Out of stock');
-        comment = `${tpl.baseText} (${oosSides.join(', ')})`;
+        comment = `${resolvedBase} (${oosSides.join(', ')})`;
       }
 
       if (extraDetail) {
@@ -969,6 +1034,26 @@
       explanation = 'Walmart reference page returned a 404 error or broken link; unable to verify product.';
     } else if (tpl.id === 'fix_not_available') {
       explanation = 'Searched competitor site and Google — exact Walmart product was not found on competitor.';
+    } else if (
+      tpl.id === 'fix_nf_diff_model' ||
+      tpl.id === 'fix_nf_diff_size' ||
+      tpl.id === 'fix_nf_diff_color_count' ||
+      tpl.id === 'fix_nf_diff_custom'
+    ) {
+      const compParts = rows
+        .filter((r) => r.attr && (r.wm || r.oc))
+        .map((r) => `${r.attr} (WM: ${r.wm || 'not mentioned'} vs OC: ${r.oc || 'not mentioned'})`);
+      const detailLabel =
+        tpl.id === 'fix_nf_diff_model'
+          ? 'only a different model'
+          : tpl.id === 'fix_nf_diff_size'
+            ? 'only a different size'
+            : tpl.id === 'fix_nf_diff_color_count'
+              ? 'only a different color/count'
+              : `only a different ${rows.map((r) => r.attr).filter(Boolean).join(' & ') || 'variant/attribute'}`;
+      explanation = compParts.length
+        ? `Searched competitor site and Google — exact Walmart product was not found; ${detailLabel} is available (${compParts.join(', ')}).`
+        : `Searched competitor site and Google — exact Walmart product was not found; ${detailLabel} is available on competitor.`;
     } else if (tpl.id === 'fix_ns_comp' || tpl.id === 'fix_ns_ref') {
       const missingNames = rows.map((r) => r.attr).filter(Boolean);
       const side = tpl.id === 'fix_ns_ref' ? 'reference page' : 'competitor page';
@@ -1211,11 +1296,16 @@
           'Cuando los productos no coinciden, Notes debe indicar la keyword del atributo (ej. Color, Size, Model) o N/A si es Not Found.',
           { tab: 'reject', rejectIssueId: 'note_keyword_format' }
         );
-      } else if (commentLower.includes('item not available on competitor') && note !== 'N/A' && note !== 'NA') {
+      } else if (
+        (commentLower.includes('item not available on competitor') ||
+          /^different\s+.+\s+available\s+on\s+competitor/i.test(comment)) &&
+        note !== 'N/A' &&
+        note !== 'NA'
+      ) {
         addFinding(
           'error',
           '§3: Note en Not Found debe ser N/A',
-          `Para "Item Not Available On Competitor" la Note debe ser "N/A" (actual: "${note}").`,
+          `Para comentarios estándar de Not Found ("${comment.slice(0, 60)}") la Note debe ser "N/A" (actual: "${note}").`,
           { tab: 'reject', rejectIssueId: 'note_not_found_na' }
         );
       }

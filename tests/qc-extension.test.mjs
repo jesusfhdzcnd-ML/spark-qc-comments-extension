@@ -132,6 +132,43 @@ test('buildAnnotatorFix generates Section 3 single-line and multi-line formats w
   assert.equal(multi.note, 'Color');
 });
 
+test('buildAnnotatorFix supports all standard Not Found variants and dynamic attributes with Note N/A', () => {
+  const diffModel = Catalog.buildAnnotatorFix({ templateId: 'fix_nf_diff_model' });
+  assert.equal(diffModel.comment, 'Different Model Available On Competitor');
+  assert.equal(diffModel.note, 'N/A');
+  assert.match(diffModel.explanation, /only a different model is available/i);
+
+  const diffSize = Catalog.buildAnnotatorFix({ templateId: 'fix_nf_diff_size' });
+  assert.equal(diffSize.comment, 'Different Size Available On Competitor');
+  assert.equal(diffSize.note, 'N/A');
+  assert.match(diffSize.explanation, /only a different size is available/i);
+
+  const diffColorCount = Catalog.buildAnnotatorFix({ templateId: 'fix_nf_diff_color_count' });
+  assert.equal(diffColorCount.comment, 'Different Color & Count Available On Competitor');
+  assert.equal(diffColorCount.note, 'N/A');
+  assert.match(diffColorCount.explanation, /only a different color\/count is available/i);
+
+  const diffCustomSingle = Catalog.buildAnnotatorFix({
+    templateId: 'fix_nf_diff_custom',
+    attributes: [{ attr: 'Pack', wm: '', oc: '' }],
+  });
+  assert.equal(diffCustomSingle.comment, 'Different Pack Available On Competitor');
+  assert.equal(diffCustomSingle.note, 'N/A');
+
+  const diffCustomMulti = Catalog.buildAnnotatorFix({
+    templateId: 'fix_nf_diff_custom',
+    attributes: [
+      { attr: 'Color', wm: 'Red', oc: 'Blue' },
+      { attr: 'Pack', wm: '1-pack', oc: '2-pack' },
+    ],
+  });
+  assert.equal(
+    diffCustomMulti.comment,
+    'Different Color & Pack Available On Competitor (WM: Color is Red | Pack is 1-pack, OC: Color is Blue | Pack is 2-pack)'
+  );
+  assert.equal(diffCustomMulti.note, 'N/A');
+});
+
 test('auditCosmoTask catches screenshot-style scenario from user image (No Match missing prefix + Seller=Brand)', () => {
   const audit = Catalog.auditCosmoTask({
     matchType: 'No Match',
@@ -248,6 +285,38 @@ test('auditCosmoTask passes clean Exact Match and allows Spanish search keywords
 
   assert.equal(notFoundOneSs.recommendedAction, 'approve');
   assert.equal(notFoundOneSs.findings.length, 0);
+
+  const diffSizeWrongNote = Catalog.auditCosmoTask({
+    matchType: 'No Match',
+    competitorUrl: 'https://www.amazon.com.mx/dp/B08T68N37P',
+    matchTypeComments: 'Different Size Available On Competitor',
+    notes: 'Size',
+    availability: 'NA',
+    pricePoint: 'NA',
+    brandCheck: 'Yes',
+    sellerPublisher: 'NA',
+    reasonCodes: ['Variant Available'],
+    refImageCount: 1,
+    compImageCount: 1,
+  });
+  assert.equal(diffSizeWrongNote.recommendedAction, 'reject');
+  assert.ok(diffSizeWrongNote.findings.some((f) => f.fixAction?.rejectIssueId === 'note_not_found_na'));
+
+  const diffSizeClean = Catalog.auditCosmoTask({
+    matchType: 'No Match',
+    competitorUrl: 'https://www.amazon.com.mx/dp/B08T68N37P',
+    matchTypeComments: 'Different Size Available On Competitor',
+    notes: 'N/A',
+    availability: 'NA',
+    pricePoint: 'NA',
+    brandCheck: 'Yes',
+    sellerPublisher: 'NA',
+    reasonCodes: ['Variant Available'],
+    refImageCount: 1,
+    compImageCount: 1,
+  });
+  assert.equal(diffSizeClean.recommendedAction, 'approve');
+  assert.equal(diffSizeClean.findings.length, 0);
 });
 
 test('buildReassignComment and buildRejectComment support all 02/12/2026 updates', () => {
